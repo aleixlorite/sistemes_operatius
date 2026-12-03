@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>Sprint 3 · Seguretat i administració (Windows)</title>
+<link rel="icon" type="image/svg+xml" href="../../img/icona.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../css/estils.css">
+<script src="../../js/site.js" defer></script>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<header class="capcalera">
+  <div class="capcalera-inner">
+    <a class="marca" href="../../index.html">
+      <svg class="logo" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="4" y1="4" x2="28" y2="28"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
+        <circle cx="16" cy="16" r="2.6" fill="url(#lg)"/>
+        <ellipse cx="16" cy="16" rx="11" ry="4.6" stroke="url(#lg)" stroke-width="1.5" transform="rotate(-30 16 16)"/>
+        <ellipse cx="16" cy="16" rx="11" ry="4.6" stroke="url(#lg)" stroke-width="1.5" transform="rotate(30 16 16)"/>
+      </svg>
+      <span>Sistemes Operatius</span>
+    </a>
+    <button class="boto-menu" type="button" aria-label="Obre el menú" aria-expanded="false">
+      <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
+    </button>
+    <nav class="nav-principal" aria-label="Navegació principal" data-open="false">
+      <a class="nav-link" href="../../index.html">Portada</a>
+      <div class="nav-grup" data-open="false">
+        <button class="nav-grup-boto" type="button" aria-expanded="false">
+          Ubuntu
+          <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+        </button>
+        <div class="nav-desplegable">
+          <a href="../../ubuntu/index.html"><strong>Índex Ubuntu</strong><span class="nav-sub">Tots els sprints d'Ubuntu</span></a>
+          <div class="nav-sep"></div>
+          <a href="../../ubuntu/sprint1/index.html"><strong>Sprint 1</strong><span class="nav-sub">APT Pinning: Fixar versions</span></a>
+          <a href="../../ubuntu/sprint2/index.html"><strong>Sprint 2</strong><span class="nav-sub">Gestió de programari i usuaris</span></a>
+          <a href="../../ubuntu/sprint3/index.html"><strong>Sprint 3</strong><span class="nav-sub">Seguretat i administració</span></a>
+        </div>
+      </div>
+      <div class="nav-grup" data-open="false">
+        <button class="nav-grup-boto" type="button" aria-expanded="false" aria-current="true">
+          Windows
+          <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+        </button>
+        <div class="nav-desplegable">
+          <a href="../index.html"><strong>Índex Windows</strong><span class="nav-sub">Tots els sprints de Windows</span></a>
+          <div class="nav-sep"></div>
+          <a href="../sprint1/index.html"><strong>Sprint 1</strong><span class="nav-sub">Instal·lació i configuració inicial</span></a>
+          <a href="../sprint2/index.html"><strong>Sprint 2</strong><span class="nav-sub">Gestió de programari i usuaris</span></a>
+          <a href="index.html" aria-current="page"><strong>Sprint 3</strong><span class="nav-sub">Seguretat i administració</span></a>
+        </div>
+      </div>
+      <a class="nav-link" href="https://github.com/aleixlorite/sistemes_operatius/" target="_blank" rel="noopener">
+        GitHub
+        <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h8v8M13 3L3 13"/></svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <ol class="miguetes" aria-label="Ruta de navegació">
+    <li><a href="../../index.html">Portada</a></li>
+    <li><a href="../index.html">Sprints Windows</a></li>
+    <li aria-current="page">Sprint 3</li>
+  </ol>
+  <h1 class="titol-brillant">Sprint 3: Seguretat i administració</h1>
+</section>
+
+<main class="contenidor">
+  <div class="sprint-layout">
+    <aside class="barra-lateral" aria-label="Navegació del sprint">
+      <div class="bloc-lateral">
+        <p class="titol-lateral">Sprints Windows</p>
+        <ul class="llista-lateral">
+          <li><a href="../sprint1/index.html">1. Instal·lació i configuració</a></li>
+          <li><a href="../sprint2/index.html">2. Programari i usuaris</a></li>
+          <li><a href="index.html" aria-current="page">3. Seguretat i administració</a></li>
+        </ul>
+      </div>
+      <div class="bloc-lateral">
+        <p class="titol-lateral">En aquest sprint</p>
+        <ul class="llista-lateral toc-list">
+          <li><a href="#apartat1">1. Tallafocs i control d'accés</a></li>
+          <li><a href="#apartat2">2. Còpies de seguretat</a></li>
+          <li><a href="#apartat3">3. Monitorització del sistema</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <div class="contingut-sprint">
+      <section class="panell">
+        <a id="index-apartats"></a>
+        <h2>Índex d'apartats</h2>
+        <table class="taula-apartats">
+          <thead>
+            <tr><th>#</th><th>Apartat</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td><a href="#apartat1">Tallafocs i control d'accés</a></td></tr>
+            <tr><td>2</td><td><a href="#apartat2">Còpies de seguretat</a></td></tr>
+            <tr><td>3</td><td><a href="#apartat3">Monitorització del sistema</a></td></tr>
+          </tbody>
+        </table>
+
+        <article class="apartat" id="apartat1">
+          <h2>1. Tallafocs i control d'accés</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Un
+             <strong>tallafocs</strong> ben configurat només obre els ports que
+             realment es fan servir.</p>
+          <ul>
+            <li>Consultar les regles actives.</li>
+            <li>Obrir només els ports necessaris.</li>
+            <li>Bloquejar la resta de trànsit entrant.</li>
+          </ul>
+          <p class="tornar-index"><a href="#index-apartats">Tornar a l'índex</a></p>
+        </article>
+
+        <article class="apartat" id="apartat2">
+          <h2>2. Còpies de seguretat</h2>
+          <p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Una
+             política de <strong>còpies de seguretat</strong> periòdiques evita
+             perdre informació important.</p>
+          <img src="../../img/exemple.svg" alt="Exemple de captura de pantalla d'una còpia de seguretat">
+          <p class="tornar-index"><a href="#index-apartats">Tornar a l'índex</a></p>
+        </article>
+
+        <article class="apartat" id="apartat3">
+          <h2>3. Monitorització del sistema</h2>
+          <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris
+             nisi ut aliquip ex ea commodo consequat. Monitoritzar l'ús de
+             <strong>CPU, memòria i disc</strong> ajuda a detectar problemes abans
+             que afectin el servei.</p>
+          <ul>
+            <li>Revisar l'ús de recursos amb eines del sistema.</li>
+            <li>Configurar alertes davant valors anormals.</li>
+          </ul>
+          <p class="tornar-index"><a href="#index-apartats">Tornar a l'índex</a></p>
+        </article>
+      </section>
+
+      <nav class="paginacio" aria-label="Navegació entre sprints">
+        <a class="pag-enllac" href="../sprint2/index.html">
+          <span class="pag-etiq">&larr; Anterior</span>
+          <span class="pag-titol">Sprint 2: Programari i usuaris</span>
+        </a>
+        <a class="pag-enllac seguent" href="../../index.html">
+          <span class="pag-etiq">Inici &rarr;</span>
+          <span class="pag-titol">Tornar a la Portada</span>
+        </a>
+      </nav>
+    </div>
+  </div>
+</main>
+
+<footer class="peu">
+  <p class="peu-llicencia">
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca" target="_blank" rel="license noopener"><img src="https://licensebuttons.net/l/by-nc-sa/4.0/88x31.png" alt="Llicència Creative Commons Reconeixement-NoComercial-CompartirIgual 4.0" width="88" height="31"></a>
+    <span>Contingut sota llicència <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a></span>
+  </p>
+  <p class="autoria">Autor/a: <strong>Aleix Lorite Arasa</strong>, Pràctica 0, Sistemes Operatius (ISOPJ1)</p>
+</footer>
+
+</body>
+</html>

@@ -1,20 +1,111 @@
-/* Interaccions suaus: llum que segueix el punter a les targetes
-   i dispersió de color (prisma) al títol segons la posició del ratolí. */
+/* Interaccions de la web: menú mòbil, desplegables, focus a targetes,
+   botons de còpia per a blocs de codi i seguiment de lectura (scroll-spy). */
 (() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const root = document.documentElement;
-  let frame = 0;
-  document.addEventListener('pointermove', (e) => {
-    if (frame) return;
-    frame = requestAnimationFrame(() => {
-      frame = 0;
-      root.style.setProperty('--px', (((e.clientX / innerWidth) - 0.5) * 12).toFixed(2));
-      const card = e.target.closest && e.target.closest('.targeta');
-      if (card) {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1. Llum subtil al punter sobre targetes
+  if (!reducedMotion) {
+    let frame = 0;
+    document.addEventListener('pointermove', (e) => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const card = e.target.closest && e.target.closest('.targeta, .track-card');
+        if (card) {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        }
+      });
+    }, { passive: true });
+  }
+
+  // 2. Menú mòbil i desplegables
+  const menuBtn = document.querySelector('.boto-menu');
+  const nav = document.querySelector('.nav-principal');
+  if (menuBtn && nav) {
+    menuBtn.addEventListener('click', () => {
+      const open = nav.getAttribute('data-open') === 'true';
+      nav.setAttribute('data-open', String(!open));
+      menuBtn.setAttribute('aria-expanded', String(!open));
+    });
+  }
+
+  document.querySelectorAll('.nav-grup-boto').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      const group = btn.closest('.nav-grup');
+      if (!group) return;
+      const isOpen = group.getAttribute('data-open') === 'true';
+      document.querySelectorAll('.nav-grup[data-open="true"]').forEach((g) => {
+        if (g !== group) g.setAttribute('data-open', 'false');
+      });
+      group.setAttribute('data-open', String(!isOpen));
+      btn.setAttribute('aria-expanded', String(!isOpen));
+      e.stopPropagation();
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.nav-grup')) {
+      document.querySelectorAll('.nav-grup[data-open="true"]').forEach((g) => {
+        g.setAttribute('data-open', 'false');
+        const b = g.querySelector('.nav-grup-boto');
+        if (b) b.setAttribute('aria-expanded', 'false');
+      });
+    }
+  });
+
+  // 3. Botó de copiar als blocs <pre>
+  document.querySelectorAll('pre').forEach((pre) => {
+    if (pre.parentElement && pre.parentElement.classList.contains('code-wrap')) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'code-wrap';
+    pre.parentNode.insertBefore(wrap, pre);
+    wrap.appendChild(pre);
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'boto-copiar';
+    btn.textContent = 'Copia';
+    btn.setAttribute('aria-label', 'Copia el codi');
+    btn.addEventListener('click', async () => {
+      const text = pre.innerText;
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = 'Copiat';
+        btn.setAttribute('data-copied', 'true');
+        setTimeout(() => {
+          btn.textContent = 'Copia';
+          btn.removeAttribute('data-copied');
+        }, 1600);
+      } catch {
+        btn.textContent = 'Error';
       }
     });
-  }, { passive: true });
+    wrap.appendChild(btn);
+  });
+
+  // 4. Scroll-spy per a la barra lateral dels sprints
+  const tocLinks = Array.from(document.querySelectorAll('.toc-list a[href^="#"]'));
+  if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
+    const sections = tocLinks
+      .map((a) => document.querySelector(a.getAttribute('href')))
+      .filter(Boolean);
+
+    const setActive = (id) => {
+      tocLinks.forEach((a) => {
+        a.classList.toggle('actiu', a.getAttribute('href') === `#${id}`);
+      });
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter((en) => en.isIntersecting);
+      if (visible.length > 0) {
+        visible.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        setActive(visible[0].target.id);
+      }
+    }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
+
+    sections.forEach((sec) => observer.observe(sec));
+  }
 })();
