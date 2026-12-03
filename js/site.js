@@ -181,12 +181,8 @@
         return;
       }
       if (base === 'help') {
-        appendLine('Comandes disponibles: help, ls, info, open <ruta>, clear', 'ok');
+        appendLine('Comandes disponibles: help, ls, open <ruta>, clear', 'ok');
         appendLine('Exemple: open ubuntu/sprint1  o  open windows', 'ok');
-        return;
-      }
-      if (base === 'info') {
-        appendLine('Alumne: Aleix Lorite Arasa | Curs: 2026-2027 | Centre: IES Ebre', 'ok');
         return;
       }
       if (base === 'ls') {
@@ -214,6 +210,22 @@
       if (routes[base]) {
         appendLine(`Obrint ${routes[base]}...`, 'ok');
         setTimeout(() => { location.href = routes[base]; }, 220);
+        return;
+      }
+      if (base === 'lain') {
+        appendLine("No matter where you go, everyone's connected.", 'ok');
+        return;
+      }
+      if (base === 'wired') {
+        appendLine('THE WIRED // LAYER 07 ACTIVE · PROTOCOL 7 SYNCED', 'ok');
+        return;
+      }
+      if (base === 'protocol7') {
+        appendLine('PROTOCOL 7 :: Schumann resonance interface ready.', 'ok');
+        return;
+      }
+      if (base === 'copland') {
+        appendLine('Copland OS Enterprise v4.2 // Tachibana Labs', 'ok');
         return;
       }
       appendLine(`Ordre no trobada: '${cmd}'. Escriu 'help' per veure les opcions.`, 'err');
@@ -247,5 +259,17 @@
         if (input) input.focus();
       });
     });
+  }
+
+  // 6. Rellotge "Present Day, Present Time" al peu de pàgina
+  const clockEl = document.querySelector('.present-time');
+  if (clockEl) {
+    const updateClock = () => {
+      const now = new Date();
+      const t = now.toTimeString().slice(0, 8);
+      clockEl.textContent = `PRESENT DAY · PRESENT TIME // ${t}`;
+    };
+    updateClock();
+    setInterval(updateClock, 1000);
   }
 })();
