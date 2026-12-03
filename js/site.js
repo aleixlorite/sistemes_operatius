@@ -3,6 +3,34 @@
 (() => {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // 0. Animació typewriter per al títol de la portada
+  document.querySelectorAll('[data-typewriter]').forEach((el) => {
+    const fullText = el.getAttribute('data-typewriter') || el.textContent;
+    const cursor = document.createElement('span');
+    cursor.className = 'cursor-tw';
+    cursor.setAttribute('aria-hidden', 'true');
+
+    if (reducedMotion) {
+      el.textContent = fullText;
+      el.appendChild(cursor);
+      return;
+    }
+
+    el.textContent = '';
+    const textNode = document.createTextNode('');
+    el.appendChild(textNode);
+    el.appendChild(cursor);
+
+    let i = 0;
+    const step = () => {
+      if (i < fullText.length) {
+        textNode.nodeValue += fullText[i++];
+        setTimeout(step, 68);
+      }
+    };
+    setTimeout(step, 180);
+  });
+
   // 1. Llum subtil al punter sobre targetes
   if (!reducedMotion) {
     let frame = 0;

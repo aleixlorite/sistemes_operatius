@@ -279,9 +279,29 @@ em { color: var(--ink); }
 }
 
 .titol-brillant.gran {
-  font-size: clamp(2.6rem, 8.2vw, 5.6rem);
+  font-size: clamp(2.4rem, 7.6vw, 5.2rem);
   letter-spacing: -0.045em;
-  line-height: 1.02;
+  line-height: 1.06;
+}
+
+.titol-typewriter {
+  min-height: 1.06em;
+}
+
+.cursor-tw {
+  display: inline-block;
+  width: 0.08em;
+  height: 0.88em;
+  margin-left: 0.08em;
+  vertical-align: -0.08em;
+  background: var(--red-bright);
+  box-shadow: 0 0 12px var(--red-bright), 0 0 24px rgba(239, 68, 68, 0.6);
+  animation: blinkCursor 0.85s step-end infinite;
+}
+
+@keyframes blinkCursor {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
 }
 
 @keyframes glowSweep {
@@ -549,6 +569,75 @@ p { margin: 0 0 1em; }
   font-size: 0.78rem;
   color: var(--red-light);
   margin-right: 10px;
+}
+
+/* ---------- Finestres / pestanyes de terminal a la portada ---------- */
+.term-finestra {
+  padding: 0 !important;
+  overflow: hidden;
+  gap: 0 !important;
+}
+
+.term-barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px 0;
+  background: #040203;
+  border-bottom: 1px solid var(--line);
+}
+
+.term-punts {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding-bottom: 10px;
+}
+
+.term-punt {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+}
+.term-punt.actiu {
+  background: var(--red-bright);
+  box-shadow: 0 0 8px rgba(255, 77, 90, 0.75);
+}
+
+.term-pestanya {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 9px;
+  margin-bottom: -1px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-bottom-color: var(--surface);
+  border-top: 2px solid var(--red);
+  border-radius: 10px 10px 0 0;
+  color: var(--ink);
+  font: 500 0.78rem/1 var(--mono);
+  letter-spacing: 0.01em;
+}
+
+.term-pestanya::before {
+  content: ">_";
+  color: var(--red-bright);
+  font-weight: 700;
+}
+
+.term-cos {
+  padding: 24px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+
+.panell.term-finestra .term-cos {
+  padding: clamp(22px, 3.2vw, 32px);
 }
 
 .fitxa-alumne {
