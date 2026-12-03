@@ -181,8 +181,12 @@
         return;
       }
       if (base === 'help') {
-        appendLine('Comandes disponibles: help, ls, open <ruta>, clear', 'ok');
+        appendLine('Comandes disponibles: help, ls, whoami, open <ruta>, clear', 'ok');
         appendLine('Exemple: open ubuntu/sprint1  o  open windows', 'ok');
+        return;
+      }
+      if (base === 'whoami') {
+        appendLine('Aleix Lorite Arasa (ISOPJ1 · IES Ebre)', 'ok');
         return;
       }
       if (base === 'ls') {
