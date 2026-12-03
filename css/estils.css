@@ -571,73 +571,152 @@ p { margin: 0 0 1em; }
   margin-right: 10px;
 }
 
-/* ---------- Finestres / pestanyes de terminal a la portada ---------- */
-.term-finestra {
-  padding: 0 !important;
+/* ---------- Finestres de terminal sense marc (estructura neta) ---------- */
+.term-box {
+  position: relative;
   overflow: hidden;
-  gap: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px 24px 24px;
+  background: #060405;
+  border: 1.5px solid rgba(239, 68, 68, 0.5);
+  border-radius: 12px;
+  box-shadow: 0 0 28px -12px rgba(239, 68, 68, 0.25);
+  transition: border-color .25s, box-shadow .25s, transform .25s;
 }
 
-.term-barra {
+.term-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity .3s;
+  pointer-events: none;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(239, 68, 68, 0.12), transparent 65%);
+}
+
+.term-box:hover,
+.term-box:focus-within {
+  border-color: rgba(255, 77, 90, 0.85);
+  box-shadow: 0 0 36px -10px rgba(239, 68, 68, 0.42);
+}
+
+.term-box:hover::before { opacity: 1; }
+.term-box > * { position: relative; }
+
+.term-prompt {
+  position: relative;
+  padding-left: 20px;
+  font: 500 0.84rem/1.55 var(--mono);
+  color: var(--text);
+}
+
+.term-prompt::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 7px;
+  bottom: 7px;
+  width: 10px;
+  border-left: 1.5px solid rgba(239, 68, 68, 0.45);
+  border-top: 1.5px solid rgba(239, 68, 68, 0.45);
+  border-bottom: 1.5px solid rgba(239, 68, 68, 0.45);
+  border-radius: 5px 0 0 5px;
+}
+
+.term-prompt-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 10px 16px 0;
-  background: #040203;
-  border-bottom: 1px solid var(--line);
+  gap: 8px;
 }
 
-.term-punts {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding-bottom: 10px;
-}
+.term-user { color: var(--red-light); }
+.term-at { color: var(--red-bright); }
+.term-path { color: #fff; font-weight: 600; }
 
-.term-punt {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.14);
-}
-.term-punt.actiu {
-  background: var(--red-bright);
-  box-shadow: 0 0 8px rgba(255, 77, 90, 0.75);
-}
-
-.term-pestanya {
-  display: inline-flex;
+.term-prompt-cmd {
+  display: flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 14px 9px;
-  margin-bottom: -1px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-bottom-color: var(--surface);
-  border-top: 2px solid var(--red);
-  border-radius: 10px 10px 0 0;
-  color: var(--ink);
-  font: 500 0.78rem/1 var(--mono);
-  letter-spacing: 0.01em;
+  margin-top: 2px;
+  color: var(--muted);
 }
 
-.term-pestanya::before {
-  content: ">_";
+.term-glyph {
   color: var(--red-bright);
   font-weight: 700;
 }
 
-.term-cos {
-  padding: 24px 28px 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  flex: 1;
+.term-cmd-text {
+  color: var(--ink);
 }
 
-.panell.term-finestra .term-cos {
-  padding: clamp(22px, 3.2vw, 32px);
+/* Terminal interactiva */
+.term-output {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 210px;
+  overflow-y: auto;
+  padding: 12px 14px;
+  background: #020102;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  font: 400 0.85rem/1.55 var(--mono);
+  color: var(--text);
+}
+
+.term-line { white-space: pre-wrap; word-break: break-word; }
+.term-line.cmd { color: var(--red-light); }
+.term-line.err { color: var(--red-bright); }
+.term-line.ok { color: var(--ink); }
+
+.term-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.term-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #fff;
+  font: 500 0.88rem/1.4 var(--mono);
+  caret-color: var(--red-bright);
+}
+
+.term-input::placeholder {
+  color: rgba(158, 132, 137, 0.55);
+}
+
+.term-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.term-chip {
+  padding: 4px 10px;
+  border: 1px solid rgba(239, 68, 68, 0.32);
+  border-radius: 6px;
+  background: rgba(239, 68, 68, 0.08);
+  color: var(--red-light);
+  font: 500 0.78rem/1.2 var(--mono);
+  cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s;
+}
+
+.term-chip:hover {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: var(--red-bright);
+  color: #fff;
 }
 
 .fitxa-alumne {

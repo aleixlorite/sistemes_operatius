@@ -38,7 +38,7 @@
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
-        const card = e.target.closest && e.target.closest('.targeta, .track-card');
+        const card = e.target.closest && e.target.closest('.targeta, .track-card, .term-box');
         if (card) {
           const r = card.getBoundingClientRect();
           card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
@@ -135,5 +135,121 @@
     }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
 
     sections.forEach((sec) => observer.observe(sec));
+  }
+
+  // 5. Terminal interactiva a la portada
+  const termBox = document.querySelector('[data-terminal]');
+  if (termBox) {
+    const output = termBox.querySelector('.term-output');
+    const input = termBox.querySelector('.term-input');
+    const form = termBox.querySelector('.term-form');
+    const history = [];
+    let histIdx = -1;
+
+    const routes = {
+      'ubuntu': 'ubuntu/index.html',
+      'windows': 'windows/index.html',
+      'ubuntu/sprint1': 'ubuntu/sprint1/index.html',
+      'ubuntu/sprint2': 'ubuntu/sprint2/index.html',
+      'ubuntu/sprint3': 'ubuntu/sprint3/index.html',
+      'windows/sprint1': 'windows/sprint1/index.html',
+      'windows/sprint2': 'windows/sprint2/index.html',
+      'windows/sprint3': 'windows/sprint3/index.html'
+    };
+
+    const appendLine = (text, cls = '') => {
+      const div = document.createElement('div');
+      div.className = `term-line ${cls}`.trim();
+      div.textContent = text;
+      output.appendChild(div);
+      output.scrollTop = output.scrollHeight;
+    };
+
+    const runCommand = (raw) => {
+      const cmd = raw.trim();
+      if (!cmd) return;
+      history.unshift(cmd);
+      histIdx = -1;
+      appendLine(`</> ${cmd}`, 'cmd');
+
+      const parts = cmd.toLowerCase().split(/\s+/);
+      const base = parts[0];
+      const arg = parts[1] || '';
+
+      if (base === 'clear') {
+        output.innerHTML = '';
+        return;
+      }
+      if (base === 'help') {
+        appendLine('Comandes disponibles: help, ls, whoami, info, open <ruta>, clear', 'ok');
+        appendLine('Exemple: open ubuntu/sprint1  o  open windows', 'ok');
+        return;
+      }
+      if (base === 'whoami') {
+        appendLine('Aleix Lorite Arasa (ISOPJ1 · IES Ebre)', 'ok');
+        return;
+      }
+      if (base === 'info') {
+        appendLine('Alumne: Aleix Lorite Arasa | Curs: 2026-2027 | Centre: IES Ebre', 'ok');
+        return;
+      }
+      if (base === 'ls') {
+        if (!arg) {
+          appendLine('ubuntu/   windows/   README.md', 'ok');
+        } else if (arg === 'ubuntu' || arg === 'ubuntu/') {
+          appendLine('sprint1/ (APT Pinning)   sprint2/ (Programari)   sprint3/ (Seguretat)', 'ok');
+        } else if (arg === 'windows' || arg === 'windows/') {
+          appendLine('sprint1/ (Instal·lació)  sprint2/ (Programari)   sprint3/ (Seguretat)', 'ok');
+        } else {
+          appendLine(`ls: no s'ha trobat '${arg}'`, 'err');
+        }
+        return;
+      }
+      if (base === 'open' || base === 'cd') {
+        const clean = arg.replace(/\/$/, '');
+        if (routes[clean]) {
+          appendLine(`Obrint ${routes[clean]}...`, 'ok');
+          setTimeout(() => { location.href = routes[clean]; }, 220);
+        } else {
+          appendLine(`Ruta desconeguda. Prova: ubuntu, windows, ubuntu/sprint1 ...`, 'err');
+        }
+        return;
+      }
+      if (routes[base]) {
+        appendLine(`Obrint ${routes[base]}...`, 'ok');
+        setTimeout(() => { location.href = routes[base]; }, 220);
+        return;
+      }
+      appendLine(`Ordre no trobada: '${cmd}'. Escriu 'help' per veure les opcions.`, 'err');
+    };
+
+    if (form && input) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        runCommand(input.value);
+        input.value = '';
+      });
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowUp' && history.length > 0) {
+          e.preventDefault();
+          histIdx = Math.min(histIdx + 1, history.length - 1);
+          input.value = history[histIdx];
+        } else if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          histIdx = Math.max(histIdx - 1, -1);
+          input.value = histIdx === -1 ? '' : history[histIdx];
+        }
+      });
+      termBox.addEventListener('click', (e) => {
+        if (!e.target.closest('a, button, input')) input.focus();
+      });
+    }
+
+    termBox.querySelectorAll('[data-term-cmd]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        runCommand(chip.getAttribute('data-term-cmd'));
+        if (input) input.focus();
+      });
+    });
   }
 })();

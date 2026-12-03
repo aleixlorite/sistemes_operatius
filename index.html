@@ -77,64 +77,79 @@
 
 <main class="contenidor">
   <section class="bento-tracks" aria-label="Itineraris del mòdul">
-    <article class="track-card term-finestra">
-      <div class="term-barra">
-        <span class="term-pestanya">ubuntu@isopj1:~/sprints</span>
-        <div class="term-punts" aria-hidden="true">
-          <span class="term-punt"></span><span class="term-punt"></span><span class="term-punt actiu"></span>
-        </div>
-      </div>
-      <div class="term-cos">
-        <div class="track-cap">
-          <span class="track-badge">Ubuntu 24.04</span>
+    <article class="term-box">
+      <div class="term-prompt">
+        <div class="term-prompt-top">
+          <span><span class="term-user">ubuntu</span><span class="term-at">@</span>iesebre <span class="term-path">~/sprints/ubuntu</span></span>
           <a href="ubuntu/index.html">Veure índex &rarr;</a>
         </div>
-        <h2 class="brillant-subtil">Sprints Ubuntu</h2>
-        <ul class="llista-sprints-mini">
-          <li><a href="ubuntu/sprint1/index.html"><span><span class="num">01</span>APT Pinning: Fixar versions</span><span>&rarr;</span></a></li>
-          <li><a href="ubuntu/sprint2/index.html"><span><span class="num">02</span>Gestió de programari i usuaris</span><span>&rarr;</span></a></li>
-          <li><a href="ubuntu/sprint3/index.html"><span><span class="num">03</span>Seguretat i administració</span><span>&rarr;</span></a></li>
-        </ul>
+        <div class="term-prompt-cmd">
+          <span class="term-glyph">&lt;/&gt;</span>
+          <span class="term-cmd-text">ls -1 sprints/</span>
+        </div>
       </div>
+      <h2 class="brillant-subtil">Sprints Ubuntu</h2>
+      <ul class="llista-sprints-mini">
+        <li><a href="ubuntu/sprint1/index.html"><span><span class="num">01</span>APT Pinning: Fixar versions</span><span>&rarr;</span></a></li>
+        <li><a href="ubuntu/sprint2/index.html"><span><span class="num">02</span>Gestió de programari i usuaris</span><span>&rarr;</span></a></li>
+        <li><a href="ubuntu/sprint3/index.html"><span><span class="num">03</span>Seguretat i administració</span><span>&rarr;</span></a></li>
+      </ul>
     </article>
 
-    <article class="track-card term-finestra">
-      <div class="term-barra">
-        <span class="term-pestanya">windows@isopj1:~/sprints</span>
-        <div class="term-punts" aria-hidden="true">
-          <span class="term-punt"></span><span class="term-punt"></span><span class="term-punt actiu"></span>
-        </div>
-      </div>
-      <div class="term-cos">
-        <div class="track-cap">
-          <span class="track-badge">Windows</span>
+    <article class="term-box">
+      <div class="term-prompt">
+        <div class="term-prompt-top">
+          <span><span class="term-user">windows</span><span class="term-at">@</span>iesebre <span class="term-path">~/sprints/windows</span></span>
           <a href="windows/index.html">Veure índex &rarr;</a>
         </div>
-        <h2 class="brillant-subtil">Sprints Windows</h2>
-        <ul class="llista-sprints-mini">
-          <li><a href="windows/sprint1/index.html"><span><span class="num">01</span>Instal·lació i configuració inicial</span><span>&rarr;</span></a></li>
-          <li><a href="windows/sprint2/index.html"><span><span class="num">02</span>Gestió de programari i usuaris</span><span>&rarr;</span></a></li>
-          <li><a href="windows/sprint3/index.html"><span><span class="num">03</span>Seguretat i administració</span><span>&rarr;</span></a></li>
-        </ul>
+        <div class="term-prompt-cmd">
+          <span class="term-glyph">&lt;/&gt;</span>
+          <span class="term-cmd-text">dir sprints\</span>
+        </div>
       </div>
+      <h2 class="brillant-subtil">Sprints Windows</h2>
+      <ul class="llista-sprints-mini">
+        <li><a href="windows/sprint1/index.html"><span><span class="num">01</span>Instal·lació i configuració inicial</span><span>&rarr;</span></a></li>
+        <li><a href="windows/sprint2/index.html"><span><span class="num">02</span>Gestió de programari i usuaris</span><span>&rarr;</span></a></li>
+        <li><a href="windows/sprint3/index.html"><span><span class="num">03</span>Seguretat i administració</span><span>&rarr;</span></a></li>
+      </ul>
     </article>
   </section>
 
-  <section class="panell term-finestra">
-    <div class="term-barra">
-      <span class="term-pestanya">alumne@iesebre:~/info</span>
-      <div class="term-punts" aria-hidden="true">
-        <span class="term-punt"></span><span class="term-punt"></span><span class="term-punt actiu"></span>
+  <section class="term-box" data-terminal aria-label="Informació de l'alumne i terminal interactiva">
+    <dl class="fitxa-alumne">
+      <div><dt>Alumne/a</dt><dd>Aleix Lorite Arasa</dd></div>
+      <div><dt>Curs</dt><dd>2026-2027</dd></div>
+      <div><dt>Centre</dt><dd>IES Ebre</dd></div>
+      <div><dt>Repositori</dt><dd><a href="https://github.com/aleixlorite/sistemes_operatius/" target="_blank" rel="noopener">sistemes_operatius</a></dd></div>
+    </dl>
+
+    <div class="term-chips" aria-label="Comandes ràpides">
+      <button type="button" class="term-chip" data-term-cmd="help">help</button>
+      <button type="button" class="term-chip" data-term-cmd="ls">ls</button>
+      <button type="button" class="term-chip" data-term-cmd="ls ubuntu">ls ubuntu</button>
+      <button type="button" class="term-chip" data-term-cmd="ls windows">ls windows</button>
+      <button type="button" class="term-chip" data-term-cmd="whoami">whoami</button>
+      <button type="button" class="term-chip" data-term-cmd="clear">clear</button>
+    </div>
+
+    <div class="term-output" aria-live="polite">
+      <div class="term-line ok">Terminal interactiva preparada. Escriu 'help' o fes clic a una comanda.</div>
+    </div>
+
+    <form class="term-form">
+      <div class="term-prompt">
+        <div class="term-prompt-top">
+          <span><span class="term-user">alumnat</span><span class="term-at">@</span>iesebre <span class="term-path">~/sistemes_operatius</span></span>
+        </div>
+        <div class="term-prompt-cmd">
+          <span class="term-glyph">&lt;/&gt;</span>
+          <label class="term-input-row">
+            <input class="term-input" type="text" autocomplete="off" spellcheck="false" placeholder="Escriu una comanda (p. ex. help, ls, open ubuntu/sprint1)..." aria-label="Entrada de comanda de la terminal">
+          </label>
+        </div>
       </div>
-    </div>
-    <div class="term-cos">
-      <dl class="fitxa-alumne">
-        <div><dt>Alumne/a</dt><dd>Aleix Lorite Arasa</dd></div>
-        <div><dt>Curs</dt><dd>2026-2027</dd></div>
-        <div><dt>Centre</dt><dd>IES Ebre</dd></div>
-        <div><dt>Repositori</dt><dd><a href="https://github.com/aleixlorite/sistemes_operatius/" target="_blank" rel="noopener">sistemes_operatius</a></dd></div>
-      </dl>
-    </div>
+    </form>
   </section>
 </main>
 
