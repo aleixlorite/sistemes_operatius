@@ -607,41 +607,21 @@ p { margin: 0 0 1em; }
 
 .term-prompt {
   position: relative;
-  padding-left: 20px;
-  font: 500 0.84rem/1.55 var(--mono);
-  color: var(--text);
-}
-
-.term-prompt::before {
-  content: "";
-  position: absolute;
-  left: 3px;
-  top: 7px;
-  bottom: 7px;
-  width: 10px;
-  border-left: 1.5px solid rgba(239, 68, 68, 0.45);
-  border-top: 1.5px solid rgba(239, 68, 68, 0.45);
-  border-bottom: 1.5px solid rgba(239, 68, 68, 0.45);
-  border-radius: 5px 0 0 5px;
-}
-
-.term-prompt-top {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  font: 500 0.86rem/1.5 var(--mono);
+  color: var(--text);
 }
-
-.term-user { color: var(--red-light); }
-.term-at { color: var(--red-bright); }
-.term-path { color: #fff; font-weight: 600; }
 
 .term-prompt-cmd {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-top: 2px;
+  flex: 1;
+  min-width: 0;
   color: var(--muted);
 }
 

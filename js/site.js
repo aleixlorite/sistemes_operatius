@@ -170,7 +170,7 @@
       if (!cmd) return;
       history.unshift(cmd);
       histIdx = -1;
-      appendLine(`</> ${cmd}`, 'cmd');
+      appendLine(`~$ ${cmd}`, 'cmd');
 
       const parts = cmd.toLowerCase().split(/\s+/);
       const base = parts[0];
@@ -181,12 +181,8 @@
         return;
       }
       if (base === 'help') {
-        appendLine('Comandes disponibles: help, ls, whoami, info, open <ruta>, clear', 'ok');
+        appendLine('Comandes disponibles: help, ls, info, open <ruta>, clear', 'ok');
         appendLine('Exemple: open ubuntu/sprint1  o  open windows', 'ok');
-        return;
-      }
-      if (base === 'whoami') {
-        appendLine('Aleix Lorite Arasa (ISOPJ1 · IES Ebre)', 'ok');
         return;
       }
       if (base === 'info') {
