@@ -1,245 +1,220 @@
-/* Full de estils comu per a tot el lloc.
-   Enllaça-la sempre igual:
-   <link rel="stylesheet" href="../css/estils.css">  (des d'una carpeta de sprint)
-   <link rel="stylesheet" href="css/estils.css">      (des de l'arrel) */
+/* Full d'estils comú. Tema fosc amb fons negre, vidre esmerilat i text prisma.
+   Enllaça-la amb  css/estils.css  (arrel)  o  ../css/estils.css  (carpetes de sprint). */
 
 :root {
-  --mari: #2b0938;
-  --teal: #7a4b8e;
-  --ambre: #eaa850;
-  --tinta: #1b2430;
-  --tinta-suau: #57626c;
-  --fons: #f5f6f8;
-  --blanc: #ffffff;
-  --vora: #dde2e7;
-  --radi: 12px;
+  --ink: #ececf3;
+  --text: #c6c8d6;
+  --muted: #9496ab;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-2: rgba(255, 255, 255, 0.18);
+  --glass: rgba(255, 255, 255, 0.045);
+  --violet: #a78bfa;
+  --violet-2: #7c3aed;
+  --cyan: #61dafb;
+  --pink: #ff5fa2;
+  --radi: 20px;
+  --sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 * { box-sizing: border-box; }
-
+html { background: #000; color-scheme: dark; scroll-behavior: smooth; }
 body {
   margin: 0;
-  font-family: "Segoe UI", Roboto, Arial, sans-serif;
-  color: var(--tinta);
-  background: var(--fons);
-  line-height: 1.55;
+  background: transparent;
+  color: var(--text);
+  font: 400 1.0625rem/1.7 var(--sans);
+  -webkit-font-smoothing: antialiased;
 }
+::selection { background: rgba(124, 58, 237, 0.55); color: #fff; }
+a { color: var(--cyan); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: #fff; }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+strong { color: #fff; font-weight: 600; }
+em { color: var(--ink); }
 
-a { color: var(--teal); text-decoration: none; }
-a:hover { text-decoration: underline; }
-
-.contenidor {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 0 20px;
+/* ---------- Fons: taques de color desenfocades i quadrícula ---------- */
+.bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.bg::after {
+  content: ""; position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 15%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 15%, transparent 75%);
 }
+.orb { position: absolute; border-radius: 50%; filter: blur(110px); will-change: transform; animation: deriva 26s ease-in-out infinite alternate; }
+.o1 { width: 560px; height: 560px; left: -140px; top: -160px; background: #7c3aed; opacity: .5; }
+.o2 { width: 460px; height: 460px; right: -120px; top: 28vh; background: #22d3ee; opacity: .26; animation-duration: 32s; animation-delay: -9s; }
+.o3 { width: 420px; height: 420px; left: 22vw; bottom: -200px; background: #ec4899; opacity: .24; animation-duration: 38s; animation-delay: -16s; }
+@keyframes deriva { to { transform: translate3d(70px, 50px, 0) scale(1.18); } }
 
-/* ---------- Capçalera / hero (present a totes les pàgines) ---------- */
-.hero {
-  background: linear-gradient(125deg, var(--mari) 0%, var(--teal) 55%, var(--ambre) 100%);
-  padding-bottom: 60px;
-  color: var(--blanc);
+/* ---------- Barra de navegació ---------- */
+.barra {
+  position: sticky; top: 14px; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  max-width: 980px; margin: 14px auto 0; width: calc(100% - 28px);
+  padding: 8px 10px 8px 18px;
+  background: rgba(10, 10, 16, 0.55);
+  border: 1px solid var(--line); border-radius: 999px;
+  -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 12px 40px -16px rgba(0,0,0,.9);
 }
-
-.hero-nav {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  padding: 18px 20px 0;
+.marca { display: inline-flex; align-items: center; gap: 10px; color: #fff; font-weight: 600; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
+.marca:hover { color: #fff; }
+.logo { width: 26px; height: 26px; flex: none; }
+.barra nav { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.barra nav::-webkit-scrollbar { display: none; }
+.barra nav a {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px;
+  color: var(--muted); font-size: .92rem; font-weight: 500; text-decoration: none; white-space: nowrap;
+  transition: color .2s, background .2s;
 }
+.barra nav a:hover { color: #fff; background: rgba(255,255,255,.07); }
+.barra nav a[aria-current="page"] { color: #fff; background: rgba(255,255,255,.09); box-shadow: inset 0 0 0 1px var(--line-2); }
+.ico { width: 14px; height: 14px; flex: none; }
+@media (max-width: 640px) { .marca span { display: none; } .barra { padding-left: 14px; } }
 
-.hero-nav a {
-  color: rgba(255, 255, 255, 0.95);
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  padding: 7px 16px;
-  border-radius: 999px;
-  font-size: 0.85rem;
-  text-decoration: none;
+/* ---------- Hero i títol prisma ---------- */
+.hero { max-width: 980px; margin: 0 auto; padding: clamp(48px, 9vw, 104px) 20px clamp(28px, 5vw, 52px); animation: entra 1s cubic-bezier(.2,.7,.2,1) both; }
+.hero.centrat { text-align: center; padding-top: clamp(72px, 14vw, 168px); }
+@keyframes entra { from { opacity: 0; filter: blur(14px); transform: translateY(10px); } }
+
+.prisma {
+  position: relative; display: inline-block; isolation: isolate; margin: 0;
+  font-size: clamp(2rem, 5.4vw, 3.4rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.04;
+  color: transparent;
+  background: linear-gradient(100deg, #fff 0%, #dfe7ff 20%, var(--cyan) 42%, #c084fc 62%, #ff8bd1 80%, #fff 100%);
+  background-size: 240% 100%; -webkit-background-clip: text; background-clip: text;
+  animation: escombra 14s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 30px rgba(124, 58, 237, .38));
 }
-.hero-nav a:hover { background: rgba(255, 255, 255, 0.24); text-decoration: none; }
-
-.hero-titol {
-  text-align: center;
-  padding: 30px 20px 0;
+.prisma::before, .prisma::after {
+  content: attr(data-text); position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  mix-blend-mode: screen; opacity: .8; filter: blur(.5px);
 }
+.prisma::before { color: #ff2d75; transform: translate(calc(var(--px, 0) * -1px - 2px), 0); }
+.prisma::after  { color: #22d3ee; transform: translate(calc(var(--px, 0) *  1px + 2px), 0); }
+.prisma.gran { font-size: clamp(3rem, 11.5vw, 7.6rem); letter-spacing: -.045em; line-height: .96; }
+@keyframes escombra { to { background-position: 100% 50%; } }
 
-.hero-titol .miguetes {
-  font-size: 0.85rem;
-  opacity: 0.85;
-  margin: 0 0 10px;
+.subtitol { max-width: 60ch; margin: 22px 0 0; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.25rem); }
+.centrat .subtitol { margin-inline: auto; }
+.accions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.centrat .accions { justify-content: center; }
+
+.miguetes { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0 0 22px; padding: 0; list-style: none; font-size: .92rem; color: var(--muted); }
+.miguetes a { color: var(--muted); text-decoration: none; }
+.miguetes a:hover { color: #fff; }
+.miguetes li + li::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 10px; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: rotate(45deg); opacity: .6; }
+.miguetes [aria-current] { color: var(--ink); }
+
+/* ---------- Botons ---------- */
+.boto {
+  display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 999px;
+  color: #fff !important; font-weight: 600; font-size: 1rem; text-decoration: none !important;
+  background: linear-gradient(135deg, #7c3aed 0%, #2563eb 60%, #22d3ee 100%);
+  box-shadow: 0 10px 36px -10px rgba(99, 102, 241, .8), inset 0 1px 0 rgba(255,255,255,.3);
+  transition: transform .2s, box-shadow .2s;
 }
-.hero-titol .miguetes a { color: #fff; text-decoration: underline; }
+.boto:hover { transform: translateY(-2px); box-shadow: 0 16px 46px -10px rgba(99,102,241,.95), inset 0 1px 0 rgba(255,255,255,.35); }
+.boto.fantasma { background: var(--glass); box-shadow: inset 0 0 0 1px var(--line-2); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.boto.fantasma:hover { background: rgba(255,255,255,.09); box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
 
-.hero-titol h1 {
-  margin: 0 0 8px;
-  font-size: 2.1rem;
-  color: #fff;
-}
-
-.hero-titol p.subtitol {
-  margin: 0;
-  opacity: 0.92;
-  font-size: 1.05rem;
-}
-
-/* ---------- Panell blanc flotant que xafa el hero ---------- */
-main { padding-bottom: 50px; }
-
+/* ---------- Pàgina i panells de vidre ---------- */
+.contenidor { max-width: 980px; margin: 0 auto; padding: 0 20px 72px; }
 .panell {
-  background: var(--blanc);
-  border-radius: var(--radi);
-  box-shadow: 0 12px 32px rgba(18, 37, 66, 0.16);
-  margin-top: -42px;
-  padding: 32px 34px;
   position: relative;
-  z-index: 1;
+  background: linear-gradient(180deg, rgba(255,255,255,.065), rgba(255,255,255,.025));
+  border: 1px solid var(--line); border-radius: 26px; padding: clamp(22px, 4vw, 42px);
+  -webkit-backdrop-filter: blur(24px) saturate(150%); backdrop-filter: blur(24px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 40px 90px -40px rgba(124,58,237,.4);
 }
+.panell + .panell { margin-top: 20px; }
+.panell > h2:first-child, .panell > h3:first-child { margin-top: 0; }
+h2, h3 { color: #fff; letter-spacing: -.02em; line-height: 1.2; }
+h2 { font-size: clamp(1.4rem, 3vw, 1.8rem); font-weight: 600; margin: 0 0 .6em; }
+h3 { font-size: 1.15rem; font-weight: 600; }
+p { margin: 0 0 1em; }
+
+/* ---------- Targetes (índex de sprints) ---------- */
+.rejilla-targetes { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin: 28px 0 8px; }
+.targeta {
+  position: relative; display: block; overflow: hidden; padding: 24px; color: inherit; text-decoration: none;
+  background: var(--glass); border: 1px solid var(--line); border-radius: var(--radi);
+  transition: border-color .25s, transform .25s;
+}
+.targeta::before {
+  content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .3s; pointer-events: none;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(139,92,246,.28), transparent 65%);
+}
+.targeta:hover { border-color: rgba(167,139,250,.55); transform: translateY(-3px); color: inherit; }
+.targeta:hover::before { opacity: 1; }
+.targeta > * { position: relative; }
+.numero { display: inline-block; margin-bottom: 14px; padding: 3px 12px; border: 1px solid rgba(97,218,251,.35); border-radius: 999px; color: var(--cyan); font-size: .82rem; font-weight: 500; background: rgba(97,218,251,.07); }
+.targeta h3 { margin: 0 0 14px; font-size: 1.3rem; }
+.targeta p { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--muted); font-size: .95rem; }
+.targeta:hover p { color: var(--cyan); }
+
+.consell { margin: 28px 0 0; padding-left: 16px; border-left: 2px solid var(--violet-2); color: var(--muted); font-size: .95rem; }
 
 /* ---------- Portada ---------- */
-.portada-hero { text-align: center; }
-.portada-hero img.imatge-portada {
-  max-width: 300px;
-  width: 100%;
-  height: auto;
-  margin-bottom: 22px;
-}
+.portada-graella { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(24px, 5vw, 56px); align-items: center; }
+.imatge-portada { display: block; width: 100%; height: auto; border-radius: 18px; filter: drop-shadow(0 24px 60px rgba(99,102,241,.45)); }
+.fitxa-alumne { margin: 0; }
+.fitxa-alumne div { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.fitxa-alumne div:first-child { padding-top: 0; }
+.fitxa-alumne div:last-child { border-bottom: 0; padding-bottom: 0; }
+.fitxa-alumne dt { color: var(--muted); font-size: .88rem; }
+.fitxa-alumne dd { margin: 2px 0 0; color: #fff; font-size: 1.2rem; font-weight: 500; }
+@media (max-width: 760px) { .portada-graella { grid-template-columns: 1fr; } }
 
-.fitxa-alumne {
-  display: inline-block;
-  background: var(--fons);
-  border: 1px solid var(--vora);
-  border-radius: var(--radi);
-  padding: 14px 22px;
-  margin: 20px 0;
-  text-align: left;
-}
-.fitxa-alumne p { margin: 3px 0; }
-.fitxa-alumne strong { color: var(--mari); }
+.bloc-llicencia h3 { margin: 0 0 10px; }
+.bloc-llicencia p { font-size: .98rem; }
+.badge-cc { display: flex; align-items: center; gap: 12px; margin-top: 18px; color: var(--muted); font-size: .9rem; }
+.badge-cc img, .peu img { display: block; border-radius: 4px; }
 
-.boto {
-  display: inline-block;
-  background: var(--teal);
-  color: var(--blanc) !important;
-  padding: 12px 26px;
-  border-radius: var(--radi);
-  font-weight: 600;
-  text-decoration: none !important;
-  margin-top: 8px;
-}
-.boto:hover { background: var(--mari); }
+/* ---------- Taula d'apartats (índex d'un sprint) ---------- */
+.taula-apartats { width: 100%; margin: 10px 0 8px; border-collapse: collapse; }
+.taula-apartats th { padding: 8px 14px; text-align: left; color: var(--muted); font-size: .85rem; font-weight: 500; border-bottom: 1px solid var(--line-2); }
+.taula-apartats td { padding: 13px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.taula-apartats td:first-child, .taula-apartats th:first-child { width: 58px; color: var(--muted); font-family: var(--mono); font-size: .9rem; }
+.taula-apartats tbody tr { transition: background .2s; }
+.taula-apartats tbody tr:hover { background: rgba(255,255,255,.04); }
+.taula-apartats a { color: var(--ink); font-weight: 500; text-decoration: none; }
+.taula-apartats a:hover { color: var(--cyan); }
+.taula-prioritats td:first-child, .taula-prioritats th:first-child { width: 140px; }
+.taula-prioritats td:first-child { font-family: var(--sans); }
 
-/* ---------- Graella de targetes (sprints / apartats) ---------- */
-.rejilla-targetes {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
-  margin: 24px 0 6px;
-}
-
-.targeta {
-  display: block;
-  background: var(--fons);
-  border: 1px solid var(--vora);
-  border-radius: var(--radi);
-  padding: 18px 20px;
-  transition: box-shadow 0.15s, transform 0.15s;
-}
-.targeta:hover {
-  box-shadow: 0 4px 14px rgba(12, 110, 115, 0.18);
-  transform: translateY(-2px);
-  text-decoration: none;
-}
-.targeta .numero {
-  display: inline-block;
-  background: var(--teal);
-  color: var(--blanc);
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 2px 9px;
-  border-radius: 999px;
-  margin-bottom: 8px;
-}
-.targeta h3 { margin: 0 0 4px; color: var(--tinta); font-size: 1.05rem; }
-.targeta p { margin: 0; color: var(--tinta-suau); font-size: 0.9rem; }
-
-h1, h2 { color: var(--mari); }
-
-.consell {
-  color: var(--tinta-suau);
-  font-size: 0.9rem;
-  margin-top: 18px;
-}
-.consell code { background: var(--fons); padding: 1px 5px; border-radius: 4px; }
-
-/* ---------- Taula d'apartats (índex intern d'un sprint, amb ancoratges) ---------- */
-.taula-apartats {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 6px 0 8px;
-}
-.taula-apartats th, .taula-apartats td {
-  text-align: left;
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--vora);
-}
-.taula-apartats th {
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--tinta-suau);
-}
-.taula-apartats td:first-child, .taula-apartats th:first-child { width: 46px; color: var(--tinta-suau); }
-.taula-apartats tr:hover td { background: var(--fons); }
-.taula-apartats a { font-weight: 600; }
-
-/* ---------- Contingut d'un apartat, dins de la mateixa pàgina ---------- */
-.apartat {
-  scroll-margin-top: 20px;
-  padding-top: 26px;
-  margin-top: 26px;
-  border-top: 1px solid var(--vora);
-}
+/* ---------- Contingut dels apartats ---------- */
+.apartat { margin-top: 44px; padding-top: 38px; border-top: 1px solid var(--line); scroll-margin-top: 96px; }
 .apartat h2 { margin-top: 0; }
+.apartat ul { padding-left: 1.3em; }
+.apartat li { margin: 6px 0; }
+.apartat li::marker { color: var(--violet); }
 .apartat img {
-  max-width: 100%;
-  border-radius: var(--radi);
-  border: 1px solid var(--vora);
-  margin: 14px 0;
+  display: block; max-width: 100%; height: auto; margin: 20px 0; border-radius: 14px; border: 1px solid var(--line-2);
+  box-shadow: 0 26px 60px -24px rgba(0,0,0,.9), 0 0 0 6px rgba(255,255,255,.02);
 }
-.apartat ul { padding-left: 22px; }
-.apartat li { margin: 4px 0; }
-.tornar-index { font-size: 0.85rem; }
+code { padding: .15em .45em; border-radius: 6px; background: rgba(97,218,251,.09); color: #9fe6fb; font: 500 .88em var(--mono); }
+pre {
+  position: relative; margin: 18px 0; padding: 18px 20px; overflow-x: auto;
+  background: rgba(0,0,0,.6); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: inset 3px 0 0 var(--violet-2); color: #d7dcff; font: 400 .92rem/1.65 var(--mono);
+}
+pre code { padding: 0; background: none; color: inherit; font: inherit; }
+.tornar-index { margin: 22px 0 0; font-size: .9rem; }
+.tornar-index a { color: var(--muted); text-decoration: none; }
+.tornar-index a:hover { color: var(--cyan); }
+.tornar-index a::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 9px; border-left: 1.5px solid currentColor; border-top: 1.5px solid currentColor; transform: translateY(1px) rotate(45deg); }
 
-/* ---------- Peu de pàgina: llicència i autoria (fix a totes les pàgines) ---------- */
-footer.peu {
-  text-align: center;
-  color: var(--tinta-suau);
-  font-size: 0.85rem;
-  padding: 30px 20px 46px;
-}
-.peu-llicencia {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin: 0 0 8px;
-}
-.peu-llicencia img { display: block; }
-footer.peu .autoria { margin: 0; }
-footer.peu .autoria strong { color: var(--tinta); }
+/* ---------- Peu de pàgina ---------- */
+.peu { max-width: 980px; margin: 0 auto; padding: 36px 20px 56px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; text-align: center; }
+.peu p { margin: 0 0 10px; }
+.peu-llicencia { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
+.peu strong { color: var(--ink); font-weight: 500; }
 
-/* ---------- Bloc de llicència a la portada ---------- */
-.bloc-llicencia {
-  border: 1px solid var(--vora);
-  border-radius: var(--radi);
-  padding: 18px 20px;
-  margin-top: 22px;
-  text-align: left;
-  background: var(--fons);
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
-.bloc-llicencia h3 { margin: 0 0 8px; font-size: 1rem; color: var(--mari); }
-.bloc-llicencia p { margin: 6px 0; font-size: 0.92rem; }
-.bloc-llicencia .badge-cc { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
