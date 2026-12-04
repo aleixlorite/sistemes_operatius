@@ -362,27 +362,26 @@ em { color: var(--ink); }
   from { opacity: 0; transform: translateY(10px); }
 }
 
+.etiqueta-hero-top {
+  margin-bottom: 14px;
+}
+
 .hero-graella {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   gap: 24px;
-  align-items: center;
+  align-items: stretch;
   text-align: left;
 }
 @media (max-width: 900px) {
   .hero-graella { grid-template-columns: 1fr; }
 }
 
-.hero-marc {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 14px;
-  max-width: 100%;
-}
-
 .requadre-titol {
+  display: flex;
+  align-items: center;
   width: 100%;
+  height: 100%;
   padding: clamp(20px, 3.6vw, 34px) clamp(24px, 4vw, 44px);
   background: var(--surface);
   border: 1px solid rgba(239, 68, 68, 0.42);
@@ -406,8 +405,8 @@ pre.ascii-waterfall,
   background: transparent;
   box-shadow: none;
   font: 400 clamp(0.42rem, 0.78vw, 0.58rem)/1.08 var(--mono);
-  color: var(--red-light);
-  text-shadow: 0 0 10px rgba(239, 68, 68, 0.45);
+  color: rgba(255, 77, 90, 0.85);
+  text-shadow: 0 0 10px rgba(255, 77, 90, 0.45);
   white-space: pre;
   overflow-x: auto;
   user-select: none;
