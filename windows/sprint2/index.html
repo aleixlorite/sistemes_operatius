@@ -12,6 +12,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../../css/estils.css">
 <script src="../../js/site.js" defer></script>
+<style>
+figure.captura{margin:1rem 0}
+figure.captura img{display:block;max-width:100%;min-height:3rem;border:1px dashed rgba(255,255,255,.3);border-radius:8px}
+figure.captura figcaption{font-size:.9em;opacity:.8;margin-top:.4rem}
+</style>
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
@@ -92,8 +97,13 @@
       <div class="bloc-lateral">
         <p class="titol-lateral">En aquest sprint</p>
         <ul class="llista-lateral toc-list">
-          <li><a href="#apartat1">1. Gestors de paquets</a></li>
-          <li><a href="#apartat2">2. Permisos i propietaris</a></li>
+          <li><a href="#apartat1">Nivell 0: Preparar el ring</a></li>
+          <li><a href="#apartat2">Assalt 1: Processos</a></li>
+          <li><a href="#apartat3">Assalt 2: Formateig</a></li>
+          <li><a href="#apartat4">Assalt 3: Particions i sistemes de fitxers</a></li>
+          <li><a href="#apartat5">Assalt 4: Usuaris i permisos</a></li>
+          <li><a href="#apartat6">Assalt 5: Còpies i tasques programades</a></li>
+          <li><a href="#apartat7">La Porta Final</a></li>
         </ul>
       </div>
     </aside>
@@ -107,34 +117,188 @@
             <tr><th>#</th><th>Apartat</th></tr>
           </thead>
           <tbody>
-            <tr><td>1</td><td><a href="#apartat1">Gestors de paquets</a></td></tr>
-            <tr><td>2</td><td><a href="#apartat2">Permisos i propietaris d'arxius</a></td></tr>
+            <tr><td>1</td><td><a href="#apartat1">Nivell 0: Preparar el ring</a></td></tr>
+            <tr><td>2</td><td><a href="#apartat2">Assalt 1: Processos</a></td></tr>
+            <tr><td>3</td><td><a href="#apartat3">Assalt 2: Formateig</a></td></tr>
+            <tr><td>4</td><td><a href="#apartat4">Assalt 3: Particions i sistemes de fitxers</a></td></tr>
+            <tr><td>5</td><td><a href="#apartat5">Assalt 4: Usuaris i permisos</a></td></tr>
+            <tr><td>6</td><td><a href="#apartat6">Assalt 5: Còpies i tasques programades</a></td></tr>
+            <tr><td>7</td><td><a href="#apartat7">La Porta Final</a></td></tr>
           </tbody>
         </table>
 
         <article class="apartat" id="apartat1">
-          <h2>1. Gestors de paquets</h2>
-          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-             tempor incididunt ut labore et dolore magna aliqua. El gestor de
-             paquets permet <strong>instal·lar, actualitzar i eliminar</strong>
-             programari de manera controlada.</p>
-          <ul>
-            <li>Actualitzar la llista de paquets disponibles.</li>
-            <li>Instal·lar un paquet nou.</li>
-            <li>Eliminar un paquet que ja no es fa servir.</li>
-          </ul>
+          <h2>Nivell 0: Preparar el ring</h2>
+<p><strong>Escenari:</strong> Replicar les 5 àrees a Windows i obrir les 5 portes amb PowerShell (executa <strong>sempre</strong> PowerShell/Terminal com a <strong>Administrador</strong>).</p>
+<ol>
+<li>A VirtualBox (VM apagada), afegeix un disc VDI d'<strong>1 GB</strong> al controlador SATA. Engega Windows.</li>
+<li>Obre <em>Administración de discos</em> (<code>Win + X</code>), inicialitza el disc nou com a <strong>GPT</strong>, crea un <em>Nuevo volumen simple</em> NTFS amb lletra <strong>E:</strong>, etiqueta <strong>PROVES</strong> i <em>Dar formato rápido</em>.</li>
+<li>A PowerShell (Administrador):<pre><code class="language-powershell">New-Item -ItemType Directory C:\duel
+New-Item C:\duel\porta.ps1
+notepad C:\duel\porta.ps1
+</code></pre>
+</li>
+<li>Enganxa el contingut exacte de <code>porta.ps1</code> del PDF (pàgina 3) i desa. Prova la porta 1:<pre><code class="language-powershell">powershell -ExecutionPolicy Bypass -File C:\duel\porta.ps1 1
+</code></pre>
+</li>
+</ol>
+
           <p class="tornar-index"><a href="#index-apartats">Tornar a l'índex</a></p>
         </article>
 
         <article class="apartat" id="apartat2">
-          <h2>2. Permisos i propietaris d'arxius</h2>
-          <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi
-             ut aliquip ex ea commodo consequat. Cada arxiu té un
-             <strong>propietari, un grup i uns permisos</strong> que en determinen
-             l'accés.</p>
-          <img src="../../img/exemple.svg" alt="Exemple de captura de pantalla dels permisos d'un arxiu">
-          <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum
-             dolore eu fugiat nulla pariatur.</p>
+          <h2>Assalt 1: Processos</h2>
+<ol>
+<li>Llança el minador:<pre><code class="language-powershell">Start-Process powershell -ArgumentList '-NoExit','-Command', 'while ($true) {}'
+</code></pre>
+</li>
+<li>A l'<em>Administrador de tareas</em> (<code>Ctrl + Maj + Esc</code> -&gt; pestanya <em>Detalles</em>), busca el <code>powershell.exe</code> que gasta CPU, clic dret -&gt; <em>Establecer prioridad</em> -&gt; <em>Baja</em>.</li>
+<li>Valida la porta 1:<pre><code class="language-powershell">powershell -ExecutionPolicy Bypass -File C:\duel\porta.ps1 1
+</code></pre>
+</li>
+</ol>
+<figure class="captura"><img src="img/captura-1.png" alt="Pestanya *Detalles* amb `powershell.exe` en prioritat *Baja* i la porta 1 oberta (anota la **Clau 1**)."><figcaption><strong>Captura 1.</strong> Pestanya *Detalles* amb `powershell.exe` en prioritat *Baja* i la porta 1 oberta (anota la **Clau 1**).</figcaption></figure>
+<ol start="4">
+<li>Obre <em>Monitor de recursos</em> (<code>Win + R</code> -&gt; <code>resmon</code>), pestanya <em>CPU</em>, clic dret al minador -&gt; <em>Suspender proceso</em>.</li>
+</ol>
+<figure class="captura"><img src="img/captura-2.png" alt="*Monitor de recursos* amb el procés suspès."><figcaption><strong>Captura 2.</strong> *Monitor de recursos* amb el procés suspès.</figcaption></figure>
+<ol start="5">
+<li>Reprèn el procés (<em>Reanudar proceso</em>) i finalitza'l des de l'<em>Administrador de tareas</em>.</li>
+<li>Ves a <em>Aplicaciones de arranque</em> (o <em>Inicio</em>) a l'<em>Administrador de tareas</em>.</li>
+</ol>
+<figure class="captura"><img src="img/captura-3.png" alt="Pestanya d&#x27;arrencada mostrant la columna *Impacto de inicio*."><figcaption><strong>Captura 3.</strong> Pestanya d&#x27;arrencada mostrant la columna *Impacto de inicio*.</figcaption></figure>
+
+          <p class="tornar-index"><a href="#index-apartats">Tornar a l'índex</a></p>
+        </article>
+
+        <article class="apartat" id="apartat3">
+          <h2>Assalt 2: Formateig</h2>
+<ol>
+<li>Copia a <code>E:\</code> una foto (<code>foto.jpg</code>) i un PDF (<code>apunts.pdf</code>).</li>
+<li>Calcula hashes, formata ràpid i recupera amb QPhotoRec:<pre><code class="language-powershell">Get-FileHash E:\* | Select-Object Hash, Path | Out-File C:\duel\originals.txt
+Get-Content C:\duel\originals.txt
+</code></pre>
+<ul>
+<li>Fes <strong>Formato rápido</strong> a <code>E:\</code>.</li>
+<li>Descarrega <code>testdisk-7.2.win64.zip</code>, descomprimeix a <code>C:\duel</code> i executa <code>qphotorec_win.exe</code> com a administrador. Tria el disc d'1 GB, partició NTFS, mode <em>Whole</em>, destí <code>C:\duel</code> i prem <em>Search</em>.</li>
+<li>Comprova hashes i obre porta 2:<pre><code class="language-powershell">Get-FileHash C:\duel\recup_dir.1\*
+powershell -ExecutionPolicy Bypass -File C:\duel\porta.ps1 2
+</code></pre>
+</li>
+</ul>
+</li>
+</ol>
+<figure class="captura"><img src="img/captura-4.png" alt="Hashes originals i recuperats coincidents + porta 2 oberta (**Clau 2**)."><figcaption><strong>Captura 4.</strong> Hashes originals i recuperats coincidents + porta 2 oberta (**Clau 2**).</figcaption></figure>
+<ol start="3">
+<li>Fes <strong>Formateig complet</strong> a <code>E:\</code> (desmarca <em>Formato rápido</em>):<pre><code class="language-powershell">New-Item -ItemType Directory C:\duel\despres
+</code></pre>
+<ul>
+<li>Torna a passar <code>qphotorec_win.exe</code> amb destí <code>C:\duel\despres</code> i comprova:<pre><code class="language-powershell">Get-ChildItem C:\duel\despres -Recurse
+</code></pre>
+</li>
+</ul>
+</li>
+</ol>
+<figure class="captura"><img src="img/captura-5.png" alt="Carpeta `despres` sense cap fitxer recuperat."><figcaption><strong>Captura 5.</strong> Carpeta `despres` sense cap fitxer recuperat.</figcaption></figure>
+
+          <p class="tornar-index"><a href="#index-apartats">Tornar a l'índex</a></p>
+        </article>
+
+        <article class="apartat" id="apartat4">
+          <h2>Assalt 3: Particions i sistemes de fitxers</h2>
+<ol>
+<li>Crea <code>New-Item -ItemType Directory C:\duel\radiologia</code>.</li>
+<li>A <em>Administración de discos</em>, clic dret a <code>E:</code> -&gt; <em>Reducir volumen...</em> -&gt; posa <code>400</code> MB.</li>
+<li>Clic dret a l'espai no assignat -&gt; <em>Nuevo volumen simple...</em> -&gt; tria <em>Montar en la siguiente carpeta NTFS vacía</em> (<code>C:\duel\radiologia</code>), sistema <strong>NTFS</strong>, mida d'assignació <strong>64K</strong>, etiqueta <strong>RADIOLOGIA</strong>.</li>
+<li>Verifica i crea fitxers de prova:<pre><code class="language-powershell">fsutil fsinfo ntfsinfo C:\duel\radiologia\
+Set-Content -Path C:\duel\radiologia\informe.txt -Value ('A' * 3000) -NoNewline
+Copy-Item C:\duel\radiologia\informe.txt E:\
+</code></pre>
+<ul>
+<li>Obre <em>Propiedades</em> d'ambdós <code>informe.txt</code> (veuràs <em>Tamaño en disco</em>: 64 KB vs 4 KB).</li>
+<li>Valida la porta 3:<pre><code class="language-powershell">powershell -ExecutionPolicy Bypass -File C:\duel\porta.ps1 3
+</code></pre>
+</li>
+</ul>
+</li>
+</ol>
+<figure class="captura"><img src="img/captura-6.png" alt="*Administración de discos*, `Bytes por clúster: 65536` de `fsutil`, les dues finestres de propietats i porta 3 oberta (**Clau 3**)."><figcaption><strong>Captura 6.</strong> *Administración de discos*, `Bytes por clúster: 65536` de `fsutil`, les dues finestres de propietats i porta 3 oberta (**Clau 3**).</figcaption></figure>
+
+          <p class="tornar-index"><a href="#index-apartats">Tornar a l'índex</a></p>
+        </article>
+
+        <article class="apartat" id="apartat5">
+          <h2>Assalt 4: Usuaris i permisos</h2>
+<ol>
+<li>Crea els usuaris i el grup (amb <code>lusrmgr.msc</code> o amb ordres):<pre><code class="language-powershell">net user ona Pixel.2026 /add
+net user pau Pixel.2026 /add
+net localgroup artistes /add
+net localgroup artistes ona /add
+New-Item -ItemType Directory C:\PixelForge\art
+</code></pre>
+</li>
+<li>A l'Explorador, clic dret a <code>C:\PixelForge\art</code> -&gt; <em>Propiedades</em> -&gt; <em>Seguridad</em> -&gt; <em>Opciones avanzadas</em>:
+<ul>
+<li><em>Deshabilitar herencia</em> -&gt; <em>Convertir los permisos heredados...</em></li>
+<li>Elimina <em>Usuarios</em> i <em>Usuarios autentificados</em>.</li>
+<li>Afegeix <code>artistes</code> amb permís <strong>Modificar</strong>.</li>
+</ul>
+</li>
+<li>Comprova permisos i fes proves reals:<pre><code class="language-powershell">icacls C:\PixelForge\art
+</code></pre>
+<ul>
+<li>Mira la pestanya <em>Acceso efectivo</em> per a <code>pau</code> (tot creus) i <code>ona</code>.</li>
+<li>Executa <code>runas /user:pau cmd</code> i dins prova <code>echo hola &gt; C:\PixelForge\art\pau.txt</code> (<em>Acceso denegado</em>).</li>
+<li>Executa <code>runas /user:ona cmd</code> i dins prova <code>echo hola &gt; C:\PixelForge\art\ona.txt</code> (funciona).</li>
+<li>Valida porta 4:<pre><code class="language-powershell">powershell -ExecutionPolicy Bypass -File C:\duel\porta.ps1 4
+</code></pre>
+</li>
+</ul>
+</li>
+</ol>
+<figure class="captura"><img src="img/captura-7.png" alt="*Acceso efectivo* d&#x27;en Pau, `icacls`, proves amb `runas` i porta 4 oberta (**Clau 4**)."><figcaption><strong>Captura 7.</strong> *Acceso efectivo* d&#x27;en Pau, `icacls`, proves amb `runas` i porta 4 oberta (**Clau 4**).</figcaption></figure>
+
+          <p class="tornar-index"><a href="#index-apartats">Tornar a l'índex</a></p>
+        </article>
+
+        <article class="apartat" id="apartat6">
+          <h2>Assalt 5: Còpies i tasques programades</h2>
+<ol>
+<li>Còpia mirall i simulació amb <code>robocopy</code>:<pre><code class="language-powershell">robocopy C:\PixelForge E:\copies\pixelforge /MIR
+Remove-Item C:\PixelForge\art\ona.txt
+robocopy C:\PixelForge E:\copies\pixelforge /MIR /L
+robocopy E:\copies\pixelforge\art C:\PixelForge\art ona.txt
+</code></pre>
+</li>
+</ol>
+<figure class="captura"><img src="img/captura-8.png" alt="Sortida de `/L` mostrant `*Archivo EXTRA` (`ona.txt`) i el fitxer recuperat."><figcaption><strong>Captura 8.</strong> Sortida de `/L` mostrant `*Archivo EXTRA` (`ona.txt`) i el fitxer recuperat.</figcaption></figure>
+<ol start="2">
+<li>Obre <em>Programador de tareas</em> (<code>Win + R</code> -&gt; <code>taskschd.msc</code>) -&gt; <em>Crear tarea...</em>:
+<ul>
+<li><strong>General:</strong> Nom <code>Copia de la nit</code>, marca <em>Ejecutar con los privilegios más altos</em>.</li>
+<li><strong>Desencadenadores:</strong> <em>Diariamente</em> a les <code>2:00:00</code> + <em>Al iniciar la sesión</em>.</li>
+<li><strong>Acciones:</strong> Programa <code>robocopy</code>, arguments <code>C:\PixelForge E:\copies\pixelforge /MIR /LOG+:E:\copies\copia.log</code>.</li>
+<li><strong>Configuración:</strong> Marca <em>Ejecutar la tarea lo antes posible si no hubo inicio programado</em>.</li>
+</ul>
+</li>
+<li>Executa la tasca manualment (clic dret -&gt; <em>Ejecutar</em>), mira el log i obre porta 5:<pre><code class="language-powershell">Get-Content E:\copies\copia.log -Tail 8
+powershell -ExecutionPolicy Bypass -File C:\duel\porta.ps1 5
+</code></pre>
+</li>
+</ol>
+<figure class="captura"><img src="img/captura-9.png" alt="Tasca `Copia de la nit` (pestanya *Desencadenadores*), final de `copia.log` i porta 5 oberta (**Clau 5**)."><figcaption><strong>Captura 9.</strong> Tasca `Copia de la nit` (pestanya *Desencadenadores*), final de `copia.log` i porta 5 oberta (**Clau 5**).</figcaption></figure>
+
+          <p class="tornar-index"><a href="#index-apartats">Tornar a l'índex</a></p>
+        </article>
+
+        <article class="apartat" id="apartat7">
+          <h2>La Porta Final</h2>
+<pre><code class="language-powershell">powershell -ExecutionPolicy Bypass -File C:\duel\porta.ps1 6
+</code></pre>
+<ul>
+<li>Ajunta les 5 claus en ordre per obtenir la <strong>frase secreta</strong> i envia el correu que t'indica l'última línia del terminal amb la captura d'aquesta finestra.</li>
+</ul>
+
           <p class="tornar-index"><a href="#index-apartats">Tornar a l'índex</a></p>
         </article>
       </section>

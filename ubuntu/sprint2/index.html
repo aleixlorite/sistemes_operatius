@@ -12,6 +12,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../../css/estils.css">
 <script src="../../js/site.js" defer></script>
+<style>
+figure.captura{margin:1rem 0}
+figure.captura img{display:block;max-width:100%;min-height:3rem;border:1px dashed rgba(255,255,255,.3);border-radius:8px}
+figure.captura figcaption{font-size:.9em;opacity:.8;margin-top:.4rem}
+</style>
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
@@ -92,8 +97,12 @@
       <div class="bloc-lateral">
         <p class="titol-lateral">En aquest sprint</p>
         <ul class="llista-lateral toc-list">
-          <li><a href="#apartat1">1. Gestors de paquets</a></li>
-          <li><a href="#apartat2">2. Permisos i propietaris</a></li>
+          <li><a href="#apartat1">Pràctica 1: Gestió de processos</a></li>
+          <li><a href="#apartat2">Pràctica 2: Recuperació de fitxers després d&#x27;un formateig</a></li>
+          <li><a href="#apartat3">Pràctica 3: Gestió d&#x27;usuaris i grups</a></li>
+          <li><a href="#apartat4">Pràctica 4: Entorn d&#x27;usuari i valors per defecte</a></li>
+          <li><a href="#apartat5">Pràctica 5: Gestió de permisos</a></li>
+          <li><a href="#apartat6">Pràctica 6: Còpies de seguretat i automatització</a></li>
         </ul>
       </div>
     </aside>
@@ -107,34 +116,847 @@
             <tr><th>#</th><th>Apartat</th></tr>
           </thead>
           <tbody>
-            <tr><td>1</td><td><a href="#apartat1">Gestors de paquets</a></td></tr>
-            <tr><td>2</td><td><a href="#apartat2">Permisos i propietaris d'arxius</a></td></tr>
+            <tr><td>1</td><td><a href="#apartat1">Pràctica 1: Gestió de processos</a></td></tr>
+            <tr><td>2</td><td><a href="#apartat2">Pràctica 2: Recuperació de fitxers després d&#x27;un formateig</a></td></tr>
+            <tr><td>3</td><td><a href="#apartat3">Pràctica 3: Gestió d&#x27;usuaris i grups</a></td></tr>
+            <tr><td>4</td><td><a href="#apartat4">Pràctica 4: Entorn d&#x27;usuari i valors per defecte</a></td></tr>
+            <tr><td>5</td><td><a href="#apartat5">Pràctica 5: Gestió de permisos</a></td></tr>
+            <tr><td>6</td><td><a href="#apartat6">Pràctica 6: Còpies de seguretat i automatització</a></td></tr>
           </tbody>
         </table>
 
         <article class="apartat" id="apartat1">
-          <h2>1. Gestors de paquets</h2>
-          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-             tempor incididunt ut labore et dolore magna aliqua. El gestor de
-             paquets permet <strong>instal·lar, actualitzar i eliminar</strong>
-             programari de manera controlada.</p>
-          <ul>
-            <li>Actualitzar la llista de paquets disponibles.</li>
-            <li>Instal·lar un paquet nou.</li>
-            <li>Eliminar un paquet que ja no es fa servir.</li>
-          </ul>
+          <h2>Pràctica 1: Gestió de processos</h2>
+<p><strong>Escenari:</strong> El servidor de l'acadèmia va lent. Cal treballar amb dos terminals oberts en paral·lel: <strong>T1</strong> (esquerra) i <strong>T2</strong> (dreta).</p>
+<h3>Nivell 0: Preparar el cas</h3>
+<ol>
+<li>A <strong>T1</strong>, crea l'entorn:<pre><code class="language-bash">mkdir -p ~/missio &amp;&amp; cd ~/missio
+</code></pre>
+</li>
+<li>Crea els 5 scripts següents i dona'ls permisos d'execució (<code>chmod +x minador backup_nocturn espia descarrega.sh sospitosos.sh</code>):
+<ul>
+<li><strong><code>minador</code></strong>:<pre><code class="language-bash">#!/bin/bash
+while true; do :; done
+</code></pre>
+</li>
+<li><strong><code>backup_nocturn</code></strong>:<pre><code class="language-bash">#!/bin/bash
+while true; do sleep 60; done
+</code></pre>
+</li>
+<li><strong><code>espia</code></strong>:<pre><code class="language-bash">#!/bin/bash
+trap 'echo &quot;[espia] SIGTERM? Ni parlar-ne!&quot;' TERM
+while true; do sleep 2; done
+</code></pre>
+</li>
+<li><strong><code>descarrega.sh</code></strong>:<pre><code class="language-bash">#!/bin/bash
+taskset -cp 0 $$ &gt; /dev/null
+for i in $(seq 1 100); do
+  for ((j = 0; j &lt; 200000; j++)); do :; done
+  echo &quot;Descarregant ubuntu.iso... $i % ($SECONDS s)&quot; &gt; ~/missio/progres.txt
+done
+echo &quot;ubuntu.iso COMPLETADA en $SECONDS s&quot; &gt; ~/missio/progres.txt
+</code></pre>
+</li>
+<li><strong><code>sospitosos.sh</code></strong>:<pre><code class="language-bash">#!/bin/bash
+cd ~/missio
+taskset -c 0 ./minador &amp;
+taskset -c 0 ./minador &amp;
+./backup_nocturn &amp;
+./espia &amp;
+echo &quot;Fet. El servidor comença a anar lent...&quot;
+</code></pre>
+</li>
+</ul>
+</li>
+<li>Comprova permisos i llança el sabotatge:<pre><code class="language-bash">ls -l
+./sospitosos.sh
+</code></pre>
+</li>
+</ol>
+<figure class="captura"><img src="img/captura-p1-1.png" alt="Terminal T1 amb la sortida de `ls -l` (els 5 fitxers en verd amb `x`) i el missatge `&quot;Fet. El servidor comença a anar lent...&quot;`."><figcaption><strong>Captura 1.</strong> Terminal T1 amb la sortida de `ls -l` (els 5 fitxers en verd amb `x`) i el missatge `&quot;Fet. El servidor comença a anar lent...&quot;`.</figcaption></figure>
+<h3>Nivell 1 i 2: Reconeixement i consum</h3>
+<ol>
+<li>Mira els teus processos i l'arbre de processos:<pre><code class="language-bash">ps -u $USER
+pstree -p $USER
+</code></pre>
+</li>
+</ol>
+<figure class="captura"><img src="img/captura-p1-2.png" alt="Sortida de `pstree -p $USER` on es vegin els sospitosos penjant de `systemd` (van quedar orfes)."><figcaption><strong>Captura 2.</strong> Sortida de `pstree -p $USER` on es vegin els sospitosos penjant de `systemd` (van quedar orfes).</figcaption></figure>
+<ol start="2">
+<li>Obre <code>top</code>. Prem <code>P</code> (ordena per CPU), prem <code>M</code> (ordena per memòria, fixa't quin és el primer), prem <code>1</code> (veure nuclis, CPU 0 al 100%), torna a prémer <code>1</code> i finalment <code>P</code>.</li>
+</ol>
+<figure class="captura"><img src="img/captura-p1-3.png" alt="Pantalla de `top` ordenada per CPU amb els dos `minador` a dalt de tot. (Després surt amb `q`)."><figcaption><strong>Captura 3.</strong> Pantalla de `top` ordenada per CPU amb els dos `minador` a dalt de tot. (Després surt amb `q`).</figcaption></figure>
+<h3>Nivell 3: Interrogatori amb <code>ps</code></h3>
+<ol>
+<li>Executa aquestes ordres per obtenir PIDs, columnes específiques i identificar el procés pare (<code>PPID</code>):<pre><code class="language-bash">ps aux | grep [m]inador
+pgrep -l 'minador|espia|backup'
+ps -o pid,ppid,user,stat,etime,%cpu,comm -C minador,espia,backup_nocturn
+ps -o pid,comm -p &lt;POSA_EL_PPID_DE_LA_SORTIDA_ANTERIOR&gt;
+</code></pre>
+</li>
+</ol>
+<figure class="captura"><img src="img/captura-p1-4.png" alt="Terminal T1 amb la sortida de les tres últimes ordres (`pgrep`, `ps -o...` i el pare `systemd`)."><figcaption><strong>Captura 4.</strong> Terminal T1 amb la sortida de les tres últimes ordres (`pgrep`, `ps -o...` i el pare `systemd`).</figcaption></figure>
+<h3>Nivell 4: Primer i segon pla</h3>
+<ol>
+<li>A <strong>T2</strong>, deixa aquest monitor obert fins al final de la pràctica:<pre><code class="language-bash">cd ~/missio
+echo &quot;Encara no ha començat&quot; &gt; progres.txt
+watch -n 1 cat progres.txt
+</code></pre>
+</li>
+<li>A <strong>T1</strong>, llança la descàrrega i gestiona-la:<pre><code class="language-bash">./descarrega.sh
+</code></pre>
+<ul>
+<li>Prem <code>Ctrl + Z</code> (el progrés a T2 es congela).</li>
+<li>Mira el PID i treball: <code>jobs -l</code></li>
+<li>Passa-ho a segon pla: <code>bg %1</code> (T2 torna a avançar).</li>
+<li>Porta-ho a primer pla: <code>fg %1</code></li>
+<li>Torna a aturar-ho (<code>Ctrl + Z</code>) i deixa-ho en segon pla (<code>bg %1</code>).</li>
+</ul>
+</li>
+</ol>
+<figure class="captura"><img src="img/captura-p1-5.png" alt="Tota la pantalla (T1 amb la seqüència `Ctrl+Z`, `jobs -l`, `bg`, `fg` i T2 mostrant el progrés)."><figcaption><strong>Captura 5.</strong> Tota la pantalla (T1 amb la seqüència `Ctrl+Z`, `jobs -l`, `bg`, `fg` i T2 mostrant el progrés).</figcaption></figure>
+<h3>Nivell 5: Prioritats (<code>nice</code> / <code>renice</code>)</h3>
+<ol>
+<li>Mira <code>top -p $(pgrep -d, 'minador|descarrega')</code> (reparteixen CPU al 33%). Surt amb <code>q</code>.</li>
+<li>Intenta pujar prioritat sense <code>sudo</code> (fallarà) i després fes-ho amb <code>sudo</code> (fes servir el PID de <code>descarrega.sh</code>):<pre><code class="language-bash">renice -n -10 -p &lt;PID_DESCARREGA&gt;
+sudo renice -n -10 -p &lt;PID_DESCARREGA&gt;
+top -p $(pgrep -d, 'minador|descarrega')
+</code></pre>
+</li>
+</ol>
+<figure class="captura"><img src="img/captura-p1-6.png" alt="Tota la pantalla amb `top` (mostrant `NI -10` i &gt;80% CPU per a la descàrrega) i T2 pujant ràpid. (Surt de `top` amb `q`)."><figcaption><strong>Captura 6.</strong> Tota la pantalla amb `top` (mostrant `NI -10` i &gt;80% CPU per a la descàrrega) i T2 pujant ràpid. (Surt de `top` amb `q`).</figcaption></figure>
+<h3>Nivell 6 i 7: Senyals (<code>kill</code>) i persistència (<code>nohup</code>)</h3>
+<ol>
+<li>Mata els minadors amb <code>SIGTERM</code> i intenta matar l'espia (ho ignorarà, cal <code>SIGKILL</code>):<pre><code class="language-bash">pgrep -l minador
+kill &lt;PID_MINADOR1&gt; &lt;PID_MINADOR2&gt;
+pgrep -l espia
+kill &lt;PID_ESPIA&gt;
+kill -9 &lt;PID_ESPIA&gt;
+</code></pre>
+</li>
+<li>Congela i reprèn <code>backup_nocturn</code>:<pre><code class="language-bash">pgrep -l backup
+kill -STOP &lt;PID_BACKUP&gt;
+ps -o pid,stat,comm -p &lt;PID_BACKUP&gt;
+kill -CONT &lt;PID_BACKUP&gt;
+ps -o pid,stat,comm -p &lt;PID_BACKUP&gt;
+</code></pre>
+</li>
+</ol>
+<figure class="captura"><img src="img/captura-p1-7.png" alt="Terminal T1 amb l&#x27;espia sobrevivint a `kill` i morint amb `kill -9`, i el backup en estat `T` i després `S`."><figcaption><strong>Captura 7.</strong> Terminal T1 amb l&#x27;espia sobrevivint a `kill` i morint amb `kill -9`, i el backup en estat `T` i després `S`.</figcaption></figure>
+<ol start="3">
+<li>Espera que a T2 surti <code>COMPLETADA</code>. Llavors a <strong>T1</strong>:
+<ul>
+<li>Llança <code>./descarrega.sh &amp;</code> i tanca T1 amb la <code>X</code> (a T2 es clavarà el percentatge perquè ha mort per <code>SIGHUP</code>).</li>
+<li>Obre un nou terminal T1 (<code>Ctrl + Alt + T</code>), entra a <code>cd ~/missio</code> i executa:<pre><code class="language-bash">nohup ./descarrega.sh &amp;
+</code></pre>
+</li>
+<li>Tanca T1 amb la <code>X</code>. Mira com a T2 arriba a <code>COMPLETADA</code>. Obre un altre terminal i mira el pare (si encara no ha acabat): <code>pstree -ps $(pgrep descarrega)</code>.</li>
+</ul>
+</li>
+</ol>
+<figure class="captura"><img src="img/captura-p1-8.png" alt="Tota la pantalla amb T2 mostrant `COMPLETADA` i el terminal nou amb `pstree -ps`."><figcaption><strong>Captura 8.</strong> Tota la pantalla amb T2 mostrant `COMPLETADA` i el terminal nou amb `pstree -ps`.</figcaption></figure>
+<ol start="4">
+<li><strong>Neteja:</strong> <code>pkill 'minador|espia|backup_nocturn|descarrega'</code> i <code>Ctrl + C</code> a T2.</li>
+</ol>
+
           <p class="tornar-index"><a href="#index-apartats">Tornar a l'índex</a></p>
         </article>
 
         <article class="apartat" id="apartat2">
-          <h2>2. Permisos i propietaris d'arxius</h2>
-          <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi
-             ut aliquip ex ea commodo consequat. Cada arxiu té un
-             <strong>propietari, un grup i uns permisos</strong> que en determinen
-             l'accés.</p>
-          <img src="../../img/exemple.svg" alt="Exemple de captura de pantalla dels permisos d'un arxiu">
-          <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum
-             dolore eu fugiat nulla pariatur.</p>
+          <h2>Pràctica 2: Recuperació de fitxers després d&#x27;un formateig</h2>
+<p><strong>Escenari:</strong> Comprovar diferència entre formateig ràpid (només taula/índex) i formateig de baix nivell (zeros).</p>
+<ol>
+<li><strong>Preparació i disc virtual:</strong><pre><code class="language-bash">sudo apt install -y testdisk
+mkdir -p ~/practica &amp;&amp; cd ~/practica
+</code></pre>
+<ul>
+<li>Posa dins de <code>~/practica</code> una imatge <code>foto.jpg</code> i un PDF <code>apunts.pdf</code> qualsevols.</li>
+<li>Crea el fitxer de text i el disc virtual de 200 MB:<pre><code class="language-bash">echo &quot;El meu secret és que m'encanta la pizza amb pinya&quot; &gt; notes.txt
+dd if=/dev/zero of=disc.img bs=1M count=200 status=progress
+</code></pre>
+</li>
+</ul>
+</li>
+<li><strong>Formatar, muntar i calcular hashes:</strong><pre><code class="language-bash">mkfs.ext4 disc.img
+sudo mkdir -p /mnt/prova
+sudo mount -o loop disc.img /mnt/prova
+sudo cp foto.jpg apunts.pdf notes.txt /mnt/prova/
+sha256sum foto.jpg apunts.pdf notes.txt &gt; originals.sha
+cat originals.sha
+</code></pre>
+</li>
+</ol>
+<figure class="captura"><img src="img/captura-p2-1.png" alt="Terminal amb els 3 hashes originals (`originals.sha`)."><figcaption><strong>Captura 1.</strong> Terminal amb els 3 hashes originals (`originals.sha`).</figcaption></figure>
+<ul>
+<li>Desmunta el disc: <code>sudo umount /mnt/prova</code>.</li>
+</ul>
+<ol start="3">
+<li><strong>Formateig d'alt nivell (<code>-E nodiscard</code>):</strong><pre><code class="language-bash">mkfs.ext4 -E nodiscard disc.img
+</code></pre>
+<em>(Respon <code>y</code> i Enter)</em>.<pre><code class="language-bash">sudo mount -o loop disc.img /mnt/prova
+ls -l /mnt/prova
+sudo umount /mnt/prova
+</code></pre>
+</li>
+</ol>
+<figure class="captura"><img src="img/captura-p2-2.png" alt="El disc muntat mostrant només `lost+found`."><figcaption><strong>Captura 2.</strong> El disc muntat mostrant només `lost+found`.</figcaption></figure>
+<ol start="4">
+<li><strong>Recuperació amb <code>photorec</code> i <code>strings</code>:</strong><pre><code class="language-bash">photorec /d recup /cmd disc.img options,fileopt,everything,enable,search
+sha256sum recup.1/*
+cat originals.sha
+</code></pre>
+</li>
+</ol>
+<figure class="captura"><img src="img/captura-p2-3.png" alt="Hashes dels fitxers recuperats idèntics als originals."><figcaption><strong>Captura 3.</strong> Hashes dels fitxers recuperats idèntics als originals.</figcaption></figure>
+<ul>
+<li>Busca el text pla (que no té capçalera màgica):<pre><code class="language-bash">strings -e S disc.img | grep pizza
+</code></pre>
+</li>
+</ul>
+<figure class="captura"><img src="img/captura-p2-4.png" alt="La frase trobada dins del disc."><figcaption><strong>Captura 4.</strong> La frase trobada dins del disc.</figcaption></figure>
+<ol start="5">
+<li><strong>Esborrat de baix nivell (zeros):</strong><pre><code class="language-bash">dd if=/dev/zero of=disc.img bs=1M count=200 conv=notrunc status=progress
+photorec /d recup_zeros /cmd disc.img options,fileopt,everything,enable,search
+ls recup_zeros.1
+strings -e S disc.img | grep pizza
+</code></pre>
+</li>
+</ol>
+<figure class="captura"><img src="img/captura-p2-5.png" alt="`photorec` sense fitxers recuperats i `grep` sense resultat."><figcaption><strong>Captura 5.</strong> `photorec` sense fitxers recuperats i `grep` sense resultat.</figcaption></figure>
+<ol start="6">
+<li><strong>Neteja i preguntes:</strong><pre><code class="language-bash">cd ~/practica &amp;&amp; rm -rf disc.img recup.1 recup_zeros.1 originals.sha
+</code></pre>
+<em>(Recorda contestar les 6 preguntes teòriques al document de lliurament).</em></li>
+</ol>
+
+          <p class="tornar-index"><a href="#index-apartats">Tornar a l'índex</a></p>
+        </article>
+
+        <article class="apartat" id="apartat3">
+          <h2>Pràctica 3: Gestió d&#x27;usuaris i grups</h2>
+<p><strong>Escenari:</strong> Administrar l'estudi <em>PixelForge</em>. Contrasenya comuna per a tots els nous usuaris: <strong><code>Pixel.2026</code></strong>.</p>
+<h3>Nivell 0: Conèixer el sistema</h3>
+<pre><code class="language-bash">id
+grep $USER /etc/passwd
+sudo grep $USER /etc/shadow
+getent group sudo
+# Repte 0 (shell/carpeta de root i GID de users):
+grep ^root /etc/passwd
+getent group users
+</code></pre>
+<figure class="captura"><img src="img/captura-p3-1.png" alt="Sortides d&#x27;`id`, `/etc/passwd`, `/etc/shadow`, `getent group sudo` i Repte 0."><figcaption><strong>Captura 1.</strong> Sortides d&#x27;`id`, `/etc/passwd`, `/etc/shadow`, `getent group sudo` i Repte 0.</figcaption></figure>
+<h3>Nivell 1: Contractacions (crear usuaris)</h3>
+<pre><code class="language-bash"># Núria (error i correcció):
+sudo useradd nuria
+sudo userdel nuria
+sudo useradd -m -s /bin/bash -c &quot;Nuria Vidal&quot; nuria
+sudo passwd nuria
+
+# Pau (amb adduser):
+sudo adduser pau
+
+# Marc (amb useradd):
+sudo useradd -m -s /bin/bash -c &quot;Marc Soler&quot; marc
+sudo passwd marc
+
+# Laia (crea-la des de Paràmetres &gt; Sistema &gt; Usuaris: Estàndard, Laia Puig, usuari laia)
+
+# Repte 1 (Sara Ruiz):
+sudo useradd -m -s /bin/bash -c &quot;Sara Ruiz&quot; sara
+sudo passwd sara
+
+# Comprovació:
+getent passwd nuria pau marc laia sara
+ls /home
+</code></pre>
+<figure class="captura"><img src="img/captura-p3-2.png" alt="Sortida de `getent passwd` amb els 5 usuaris i `ls /home`."><figcaption><strong>Captura 2.</strong> Sortida de `getent passwd` amb els 5 usuaris i `ls /home`.</figcaption></figure>
+<h3>Nivell 2: Primer dia (iniciar sessió)</h3>
+<pre><code class="language-bash">su - nuria
+whoami
+pwd
+touch primer_dia.txt
+ls -l
+exit
+</code></pre>
+<p><em>(També fes prova d'iniciar sessió gràfica amb Pau Serra i tornar al teu usuari).</em></p>
+<figure class="captura"><img src="img/captura-p3-3.png" alt="Sessió de terminal amb `su - nuria`, `whoami`, `pwd`, `ls -l` i `exit`."><figcaption><strong>Captura 3.</strong> Sessió de terminal amb `su - nuria`, `whoami`, `pwd`, `ls -l` i `exit`.</figcaption></figure>
+<ul>
+<li><strong>Repte 2:</strong><pre><code class="language-bash">su - sara
+touch so_intro.wav
+ls -l
+exit
+</code></pre>
+</li>
+</ul>
+<figure class="captura"><img src="img/captura-p3-2b.png" alt="Sessió de la Sara creant `so_intro.wav` i mostrant propietari/grup (`sara:sara`)."><figcaption><strong>Captura 2b.</strong> Sessió de la Sara creant `so_intro.wav` i mostrant propietari/grup (`sara:sara`).</figcaption></figure>
+<h3>Nivell 3: Departaments (grups)</h3>
+<pre><code class="language-bash">sudo groupadd programadors
+sudo addgroup artistes
+sudo groupadd testers
+sudo addgroup becaris
+sudo groupadd progamadors
+tail -5 /etc/group
+sudo groupdel progamadors
+getent group progamadors
+
+# Repte 3 (grup musica amb GID 2000):
+sudo groupadd -g 2000 musica
+getent group musica
+</code></pre>
+<figure class="captura"><img src="img/captura-p3-4.png" alt="`tail -5 /etc/group`, esborrat de `progamadors` i Repte 3 (`musica` GID 2000)."><figcaption><strong>Captura 4.</strong> `tail -5 /etc/group`, esborrat de `progamadors` i Repte 3 (`musica` GID 2000).</figcaption></figure>
+<h3>Nivell 4: Equips (afegir i treure membres)</h3>
+<pre><code class="language-bash">sudo usermod -aG programadors nuria
+sudo gpasswd -a pau artistes
+sudo adduser marc testers
+sudo adduser laia becaris
+sudo gpasswd -a laia artistes
+
+# Error sense -a i correcció:
+sudo usermod -G testers nuria
+groups nuria
+sudo usermod -aG programadors nuria
+groups nuria
+
+# Treure Laia d'artistes:
+sudo gpasswd -d laia artistes
+getent group programadors artistes testers becaris
+
+# Repte 4 (Sara a musica i artistes):
+sudo usermod -aG musica,artistes sara
+id sara
+</code></pre>
+<figure class="captura"><img src="img/captura-p3-5.png" alt="Error de `nuria`, arranjament, llistat dels 4 grups i `id sara`."><figcaption><strong>Captura 5.</strong> Error de `nuria`, arranjament, llistat dels 4 grups i `id sara`.</figcaption></figure>
+<h3>Nivell 5: Canvi de departament (grup principal)</h3>
+<pre><code class="language-bash">id pau
+su - pau
+touch dibuix_abans.png
+ls -l
+exit
+
+sudo usermod -g programadors pau
+id pau
+su - pau
+touch codi_despres.py
+ls -l
+exit
+
+# Repte 5 (grup principal de Sara = musica):
+sudo usermod -g musica sara
+su - sara
+touch prova_musica.txt
+ls -l
+exit
+</code></pre>
+<figure class="captura"><img src="img/captura-p3-6.png" alt="`id pau` abans/després, `ls -l` d&#x27;en Pau i Repte 5."><figcaption><strong>Captura 6.</strong> `id pau` abans/després, `ls -l` d&#x27;en Pau i Repte 5.</figcaption></figure>
+<h3>Nivell 6: El tràiler filtrat (bloquejar i desbloquejar)</h3>
+<pre><code class="language-bash">sudo passwd -l marc
+sudo grep marc /etc/shadow
+su - marc # (Fallarà: Authentication failure)
+sudo passwd -u marc
+sudo passwd -S marc
+
+# Repte 6 (bloquejar/desbloquejar Sara amb usermod):
+sudo usermod -L sara
+sudo passwd -S sara
+sudo usermod -U sara
+sudo passwd -S sara
+</code></pre>
+<figure class="captura"><img src="img/captura-p3-7.png" alt="El `!` a `/etc/shadow`, error d&#x27;autenticació, estat `P` de `marc` i Repte 6."><figcaption><strong>Captura 7.</strong> El `!` a `/etc/shadow`, error d&#x27;autenticació, estat `P` de `marc` i Repte 6.</figcaption></figure>
+<h3>Nivell 7: Nova norma de noms (modificar usuari)</h3>
+<pre><code class="language-bash">sudo usermod -l nvidal nuria
+id nvidal
+sudo groupmod -n nvidal nuria
+sudo usermod -d /home/nvidal -m nvidal
+id nvidal
+ls -l /home/nvidal
+
+# Repte 7 (canviar comentari de Marc):
+sudo usermod -c &quot;Marc Soler cap de testers&quot; marc
+grep marc /etc/passwd
+</code></pre>
+<figure class="captura"><img src="img/captura-p3-8.png" alt="Primer `id nvidal` (amb grup `nuria`), segon `id nvidal` (tot `nvidal`) i Repte 7."><figcaption><strong>Captura 8.</strong> Primer `id nvidal` (amb grup `nuria`), segon `id nvidal` (tot `nvidal`) i Repte 7.</figcaption></figure>
+<h3>Nivell 8: Fi de les pràctiques (esborrar)</h3>
+<pre><code class="language-bash">sudo userdel laia
+ls -l /home
+sudo rm -r /home/laia
+sudo delgroup becaris
+getent group becaris
+
+# Comprovació final:
+getent passwd nvidal pau marc
+getent group programadors artistes testers
+
+# Repte 8 (esborrar grup musica):
+sudo groupdel musica # (Falla perquè és grup principal de sara)
+sudo usermod -g sara sara
+sudo groupdel musica
+</code></pre>
+<figure class="captura"><img src="img/captura-p3-9.png" alt="Carpeta orfe amb UID 1004, comprovació final de *PixelForge* i Repte 8."><figcaption><strong>Captura 9.</strong> Carpeta orfe amb UID 1004, comprovació final de *PixelForge* i Repte 8.</figcaption></figure>
+
+          <p class="tornar-index"><a href="#index-apartats">Tornar a l'índex</a></p>
+        </article>
+
+        <article class="apartat" id="apartat4">
+          <h2>Pràctica 4: Entorn d&#x27;usuari i valors per defecte</h2>
+<p><strong>Escenari:</strong> Personalitzar el terminal i preparar el kit de benvinguda a <code>/etc/skel</code>.</p>
+<h3>Nivell 0: Fitxers invisibles</h3>
+<pre><code class="language-bash">cd ~
+ls -a
+ls -la /etc/skel
+sudo diff /etc/skel/.bashrc /home/pau/.bashrc
+</code></pre>
+<figure class="captura"><img src="img/captura-p4-1.png" alt="Sortides de `ls -a`, `ls -la /etc/skel` i `diff` sense resultat."><figcaption><strong>Captura 1.</strong> Sortides de `ls -a`, `ls -la /etc/skel` i `diff` sense resultat.</figcaption></figure>
+<ul>
+<li><strong>Repte 0:</strong> Obre l'app gràfica <em>Fitxers</em>, prem <code>Ctrl + H</code> per mostrar fitxers ocults</li>
+</ul>
+<figure class="captura"><img src="img/captura-p4-1b.png" alt="després prem `Ctrl + H` per amagar-los)."><figcaption><strong>Captura 1b.</strong> després prem `Ctrl + H` per amagar-los).</figcaption></figure>
+<h3>Nivell 1: Llegir la configuració</h3>
+<pre><code class="language-bash">grep -n alias ~/.bashrc
+type ll
+grep -n HIST ~/.bashrc
+
+# Repte 1:
+type la cd nano
+</code></pre>
+<p><em>(Resposta Repte 1: <code>la</code> és àlies, <code>cd</code> és ordre interna/builtin, <code>nano</code> és programa/fitxer).</em></p>
+<figure class="captura"><img src="img/captura-p4-2.png" alt="Sortides de `grep alias`, `type ll`, `grep HIST` i Repte 1."><figcaption><strong>Captura 2.</strong> Sortides de `grep alias`, `type ll`, `grep HIST` i Repte 1.</figcaption></figure>
+<h3>Nivell 2: El teu terminal, el teu estil</h3>
+<pre><code class="language-bash">mkdir -p ~/copies
+cp ~/.bashrc ~/copies/bashrc_meu
+</code></pre>
+<p>Afegeix al final de <code>~/.bashrc</code> (<code>nano ~/.bashrc</code>):</p>
+<pre><code class="language-bash"># Personalització de l'administrador
+PS1=&quot;[ADMIN] $PS1&quot;
+alias nous='tail -4 /etc/passwd'
+echo &quot;Hola, $USER. Recorda que ets l'administrador.&quot;
+# Repte 2:
+HISTSIZE=5000
+</code></pre>
+<p>Obre una pestanya nova (<code>Ctrl + Shift + T</code>) i executa:</p>
+<pre><code class="language-bash">nous
+echo $HISTSIZE
+</code></pre>
+<figure class="captura"><img src="img/captura-p4-3.png" alt="Pestanya nova amb el missatge de benvinguda, el prompt `[ADMIN]`, la sortida de `nous` i `5000`."><figcaption><strong>Captura 3.</strong> Pestanya nova amb el missatge de benvinguda, el prompt `[ADMIN]`, la sortida de `nous` i `5000`.</figcaption></figure>
+<h3>Nivell 3: Entrar i sortir (Login vs No-Login)</h3>
+<pre><code class="language-bash">su - pau
+nous # (Fallarà: command not found)
+exit
+
+shopt login_shell # (off)
+bash -l
+shopt login_shell # (on)
+</code></pre>
+<p>Afegeix al final de <code>~/.bash_logout</code> (<code>cp ~/.bash_logout ~/copies/bash_logout_meu &amp;&amp; nano ~/.bash_logout</code>):</p>
+<pre><code class="language-bash">echo &quot;Fins aviat, $USER. Sessió tancada.&quot;
+</code></pre>
+<p>Surt del shell de login amb <code>exit</code>.</p>
+<ul>
+<li><strong>Repte 3:</strong> Entra amb <code>su pau</code> (sense guió), executa <code>shopt login_shell</code> (<code>off</code>) i <code>pwd</code> (continues a <code>/home/el_teu_usuari</code>), després <code>exit</code>.</li>
+</ul>
+<figure class="captura"><img src="img/captura-p4-4.png" alt="Error de `nous` com a pau, els dos `shopt login_shell` (`off` i `on`), el missatge de comiat i Repte 3."><figcaption><strong>Captura 4.</strong> Error de `nous` com a pau, els dos `shopt login_shell` (`off` i `on`), el missatge de comiat i Repte 3.</figcaption></figure>
+<h3>Nivell 4: El kit de benvinguda (<code>/etc/skel</code>)</h3>
+<pre><code class="language-bash">cp /etc/skel/.bashrc ~/copies/skel_bashrc
+cp /etc/skel/.profile ~/copies/skel_profile
+cp /etc/skel/.bash_logout ~/copies/skel_bash_logout
+
+sudo mkdir /etc/skel/projectes
+</code></pre>
+<ol>
+<li>Crea <code>sudo nano /etc/skel/BENVINGUDA.txt</code>:<pre><code class="language-text">Benvingut/da a PixelForge!
+Desa els teus projectes a la carpeta projectes.
+Escriu projectes per anar-hi.
+Escriu ajuda per tornar a llegir aquest text.
+Si tens dubtes, pregunta a l'administrador de sistemes.
+</code></pre>
+</li>
+<li>Afegeix al final de <code>sudo nano /etc/skel/.bashrc</code> (inclou el <strong>Repte 4</strong>):<pre><code class="language-bash"># Kit de PixelForge
+PS1=&quot;[PixelForge] $PS1&quot;
+alias projectes='cd ~/projectes'
+alias ajuda='cat ~/BENVINGUDA.txt'
+alias equip='groups'
+</code></pre>
+</li>
+<li>Afegeix al final de <code>sudo nano /etc/skel/.profile</code>:<pre><code class="language-bash">echo &quot;Benvingut/da a PixelForge, $USER. Escriu ajuda per començar.&quot;
+</code></pre>
+</li>
+<li>Afegeix al final de <code>sudo nano /etc/skel/.bash_logout</code>:<pre><code class="language-bash">echo &quot;Fins demà, $USER. Recorda desar la feina.&quot;
+</code></pre>
+</li>
+<li>Comprova:<pre><code class="language-bash">ls -la /etc/skel
+diff ~/copies/skel_bashrc /etc/skel/.bashrc
+</code></pre>
+</li>
+</ol>
+<figure class="captura"><img src="img/captura-p4-5.png" alt="Sortida de `ls -la /etc/skel` i el `diff` del `.bashrc` model (amb l&#x27;àlies `equip` del Repte 4)."><figcaption><strong>Captura 5.</strong> Sortida de `ls -la /etc/skel` i el `diff` del `.bashrc` model (amb l&#x27;àlies `equip` del Repte 4).</figcaption></figure>
+<h3>Nivell 5: Primer dia de l'Ona</h3>
+<pre><code class="language-bash">sudo adduser ona # (Contrasenya: Pixel.2026, Nom: Ona Ferrer)
+su - ona
+ajuda
+projectes
+pwd
+exit
+
+sudo ls -a /home/nvidal
+
+# Repte 5:
+sudo cp /etc/skel/BENVINGUDA.txt /home/nvidal/
+sudo ls -l /home/nvidal
+</code></pre>
+<figure class="captura"><img src="img/captura-p4-6.png" alt="Sessió de l&#x27;Ona (`su - ona`, `ajuda`, `exit`), carpeta de `nvidal` sense kit i Repte 5 (fitxer copiat amb propietari `root`)."><figcaption><strong>Captura 6.</strong> Sessió de l&#x27;Ona (`su - ona`, `ajuda`, `exit`), carpeta de `nvidal` sense kit i Repte 5 (fitxer copiat amb propietari `root`).</figcaption></figure>
+<h3>Nivell 6: Les regles d'<code>useradd</code></h3>
+<pre><code class="language-bash">useradd -D
+sudo useradd -m -c &quot;Quim Roca&quot; quim
+getent passwd quim
+sudo userdel -r quim
+
+cp /etc/default/useradd ~/copies/useradd
+sudo useradd -D -s /bin/bash
+useradd -D | grep SHELL
+grep '^SHELL' /etc/default/useradd
+
+sudo useradd -m -c &quot;Quim Roca&quot; quim
+getent passwd quim
+sudo passwd quim # (Pixel.2026)
+su - quim
+exit
+
+# Repte 6:
+sudo mkdir /etc/skel_becaris
+echo &quot;Normes dels becaris&quot; | sudo tee /etc/skel_becaris/NORMES.txt
+sudo useradd -m -k /etc/skel_becaris becari1
+sudo ls -la /home/becari1
+</code></pre>
+<figure class="captura"><img src="img/captura-p4-7.png" alt="Primer `getent` de quim (`/bin/sh`), comprovació del shell per defecte, segon `getent` (`/bin/bash`), entrada de quim i Repte 6."><figcaption><strong>Captura 7.</strong> Primer `getent` de quim (`/bin/sh`), comprovació del shell per defecte, segon `getent` (`/bin/bash`), entrada de quim i Repte 6.</figcaption></figure>
+<h3>Nivell 7: Les regles d'<code>adduser</code></h3>
+<pre><code class="language-bash">cp /etc/adduser.conf ~/copies/adduser.conf
+sudo groupadd pixelforge
+</code></pre>
+<p>Edita <code>sudo nano /etc/adduser.conf</code> (busca <code>#EXTRA</code> amb <code>Ctrl + W</code>), descomenta i modifica:</p>
+<pre><code class="language-text">EXTRA_GROUPS=&quot;pixelforge&quot;
+ADD_EXTRA_GROUPS=1
+</code></pre>
+<p>Comprova i crea en Biel:</p>
+<pre><code class="language-bash">grep -v '^#' /etc/adduser.conf | grep -v '^$'
+sudo adduser biel # (Pixel.2026, Biel Mas)
+id biel
+id ona
+
+# Repte 7:
+sudo usermod -aG pixelforge ona
+id ona
+grep DIR_MODE /etc/adduser.conf
+ls -ld /home/biel
+</code></pre>
+<figure class="captura"><img src="img/captura-p4-8.png" alt="Línies actives d&#x27;`adduser.conf`, creació de `biel`, `id biel`, `id ona` i Repte 7."><figcaption><strong>Captura 8.</strong> Línies actives d&#x27;`adduser.conf`, creació de `biel`, `id biel`, `id ona` i Repte 7.</figcaption></figure>
+<h3>Nivell 8: Les normes de l'empresa (<code>/etc/login.defs</code>)</h3>
+<pre><code class="language-bash">cp /etc/login.defs ~/copies/login.defs
+sudo chage -l ona
+</code></pre>
+<p>Edita <code>sudo nano /etc/login.defs</code> (busca <code>99999</code> amb <code>Ctrl + W</code>) i deixa-ho així:</p>
+<pre><code class="language-text">PASS_MAX_DAYS   90
+PASS_MIN_DAYS   0
+PASS_WARN_AGE   14
+</code></pre>
+<p>Comprova i crea la Jana:</p>
+<pre><code class="language-bash">grep '^PASS_' /etc/login.defs
+sudo adduser jana # (Pixel.2026, Jana Pons)
+sudo chage -l jana
+sudo chage -l ona
+
+# Repte 8:
+echo &quot;CREATE_HOME yes&quot; | sudo tee -a /etc/login.defs
+sudo useradd prova
+ls -ld /home/prova
+</code></pre>
+<figure class="captura"><img src="img/captura-p4-9.png" alt="`grep &#x27;^PASS_&#x27;`, `chage -l jana` (90 i 14), `chage -l ona` (99999 i 7) i Repte 8."><figcaption><strong>Captura 9.</strong> `grep &#x27;^PASS_&#x27;`, `chage -l jana` (90 i 14), `chage -l ona` (99999 i 7) i Repte 8.</figcaption></figure>
+<ul>
+<li><strong>Neteja obligatòria:</strong><pre><code class="language-bash">sudo cp ~/copies/login.defs /etc/login.defs
+sudo deluser --remove-home becari1
+sudo deluser --remove-home prova
+</code></pre>
+</li>
+</ul>
+
+          <p class="tornar-index"><a href="#index-apartats">Tornar a l'índex</a></p>
+        </article>
+
+        <article class="apartat" id="apartat5">
+          <h2>Pràctica 5: Gestió de permisos</h2>
+<p><strong>Escenari:</strong> Organitzar els permisos de l'estudi a <code>/srv/pixelforge</code>.</p>
+<h3>Nivell 0 i 1: Muntar l'estudi i llegir permisos</h3>
+<pre><code class="language-bash">sudo mkdir -p /srv/pixelforge &amp;&amp; cd /srv/pixelforge
+sudo mkdir codi art proves compartit
+sudo touch codi/joc.py art/logo.png proves/informe.txt
+ls -l /srv/pixelforge
+</code></pre>
+<figure class="captura"><img src="img/captura-p5-1.png" alt="Sortida de `ls -l /srv/pixelforge`."><figcaption><strong>Captura 1.</strong> Sortida de `ls -l /srv/pixelforge`.</figcaption></figure>
+<pre><code class="language-bash">ls -l /srv/pixelforge/codi/joc.py
+ls -ld /srv/pixelforge/codi
+stat /srv/pixelforge/codi/joc.py
+
+# Repte 1:
+ls -l /etc/shadow
+sudo ls -ld /root
+</code></pre>
+<figure class="captura"><img src="img/captura-p5-2.png" alt="Sortides de `ls -l`, `ls -ld`, `stat` i Repte 1."><figcaption><strong>Captura 2.</strong> Sortides de `ls -l`, `ls -ld`, `stat` i Repte 1.</figcaption></figure>
+<h3>Nivell 2 i 3: <code>chmod</code> numèric i simbòlic</h3>
+<pre><code class="language-bash">sudo chmod -R 750 /srv/pixelforge/codi
+sudo chmod 755 /srv/pixelforge/art
+sudo chmod 640 /srv/pixelforge/proves/informe.txt
+
+# Repte 2 (propietari tot=7, grup entrar/crear=7, resta entrar/llegir=5 -&gt; 775):
+sudo chmod 775 /srv/pixelforge/compartit
+ls -ld /srv/pixelforge/codi /srv/pixelforge/compartit
+ls -l /srv/pixelforge/codi /srv/pixelforge/art /srv/pixelforge/proves
+</code></pre>
+<figure class="captura"><img src="img/captura-p5-3.png" alt="Comprovacions numèriques i Repte 2."><figcaption><strong>Captura 3.</strong> Comprovacions numèriques i Repte 2.</figcaption></figure>
+<pre><code class="language-bash">sudo chmod u-w /srv/pixelforge/art
+ls -ld /srv/pixelforge/art
+sudo chmod u+w /srv/pixelforge/art
+sudo chmod o= /srv/pixelforge/art
+ls -ld /srv/pixelforge/art
+sudo chmod g+rx,o-w /srv/pixelforge/art
+
+# Repte 3 (informe.txt a 640 amb lletres):
+sudo chmod u=rw,g=r,o= /srv/pixelforge/proves/informe.txt
+stat /srv/pixelforge/proves/informe.txt
+</code></pre>
+<figure class="captura"><img src="img/captura-p5-4.png" alt="`ls -ld` després de `u-w`, després de `o=` i Repte 3."><figcaption><strong>Captura 4.</strong> `ls -ld` després de `u-w`, després de `o=` i Repte 3.</figcaption></figure>
+<h3>Nivell 4: <code>chown</code> i <code>chgrp</code></h3>
+<pre><code class="language-bash">sudo chown -R pau:programadors /srv/pixelforge/codi
+sudo chgrp -R testers /srv/pixelforge/proves
+ls -l /srv/pixelforge
+
+su - pau
+touch /srv/pixelforge/codi/nivell1.py
+touch /srv/pixelforge/proves/intrus.txt # (Fallarà: Permission denied)
+exit
+
+# Repte 4 (Biel responsable d'art):
+sudo usermod -aG artistes biel
+sudo chown -R biel:artistes /srv/pixelforge/art
+id biel
+ls -ld /srv/pixelforge/art
+</code></pre>
+<figure class="captura"><img src="img/captura-p5-5.png" alt="`ls -l /srv/pixelforge`, proves d&#x27;en Pau i Repte 4."><figcaption><strong>Captura 5.</strong> `ls -l /srv/pixelforge`, proves d&#x27;en Pau i Repte 4.</figcaption></figure>
+<h3>Nivell 5: Bit SGID d'equip</h3>
+<pre><code class="language-bash">sudo chmod g+w /srv/pixelforge/codi
+su - nvidal
+touch /srv/pixelforge/codi/mapa.py
+ls -l /srv/pixelforge/codi/mapa.py # (Grup nvidal)
+exit
+
+sudo chmod g+s /srv/pixelforge/codi
+ls -ld /srv/pixelforge/codi # (drwxrws---)
+su - nvidal
+touch /srv/pixelforge/codi/so.py
+ls -l /srv/pixelforge/codi # (so.py és del grup programadors)
+exit
+
+# Repte 5 (SGID a proves):
+sudo chmod g+ws /srv/pixelforge/proves
+su - marc
+touch /srv/pixelforge/proves/test_marc.txt
+ls -l /srv/pixelforge/proves/test_marc.txt
+exit
+</code></pre>
+<figure class="captura"><img src="img/captura-p5-6.png" alt="`mapa.py`, la `s` a `codi`, `so.py` i Repte 5."><figcaption><strong>Captura 6.</strong> `mapa.py`, la `s` a `codi`, `so.py` i Repte 5.</figcaption></figure>
+<h3>Nivell 6: Sticky bit (<code>+t</code>)</h3>
+<pre><code class="language-bash">sudo chmod 777 /srv/pixelforge/compartit
+su - pau -c &quot;touch /srv/pixelforge/compartit/de_pau.txt&quot;
+su - marc -c &quot;rm -f /srv/pixelforge/compartit/de_pau.txt&quot; # (Ho esborra!)
+
+sudo chmod +t /srv/pixelforge/compartit
+ls -ld /srv/pixelforge/compartit # (drwxrwxrwt)
+su - pau -c &quot;touch /srv/pixelforge/compartit/de_pau.txt&quot;
+su - marc -c &quot;rm -f /srv/pixelforge/compartit/de_pau.txt&quot; # (Operation not permitted)
+
+# Repte 6 (Marc esborra el seu propi fitxer):
+su - marc
+touch /srv/pixelforge/compartit/de_marc.txt
+rm /srv/pixelforge/compartit/de_marc.txt
+exit
+</code></pre>
+<figure class="captura"><img src="img/captura-p5-7.png" alt="La `t` a `compartit`, error en esborrar `de_pau.txt` i Repte 6."><figcaption><strong>Captura 7.</strong> La `t` a `compartit`, error en esborrar `de_pau.txt` i Repte 6.</figcaption></figure>
+<h3>Nivell 7 i 8: ACL, <code>umask</code> i SUID</h3>
+<pre><code class="language-bash">su - marc -c &quot;ls /srv/pixelforge/codi&quot; # (Permission denied)
+sudo setfacl -m u:marc:rx /srv/pixelforge/codi
+getfacl /srv/pixelforge/codi
+su - marc -c &quot;ls /srv/pixelforge/codi&quot; # (Funciona)
+sudo setfacl -x u:marc /srv/pixelforge/codi
+getfacl /srv/pixelforge/codi
+
+# Repte 7 (ACL per defecte a compartit per artistes):
+sudo setfacl -d -m g:artistes:rwx /srv/pixelforge/compartit
+getfacl /srv/pixelforge/compartit
+</code></pre>
+<figure class="captura"><img src="img/captura-p5-8.png" alt="`getfacl` amb `user:marc`, Marc llistant `codi`, `getfacl` sense `marc` i Repte 7."><figcaption><strong>Captura 8.</strong> `getfacl` amb `user:marc`, Marc llistant `codi`, `getfacl` sense `marc` i Repte 7.</figcaption></figure>
+<pre><code class="language-bash">cd ~
+umask 027
+touch prova2.txt &amp;&amp; mkdir prova2_dir
+ls -ld prova2.txt prova2_dir # (640 i 750)
+ls -l /usr/bin/passwd # (-rwsr-xr-x)
+find /usr/bin -perm -4000 2&gt;/dev/null | head -10
+
+# Repte 8 (umask 137):
+umask 137
+touch r8_fitxer.txt &amp;&amp; mkdir r8_carpeta
+ls -ld r8_fitxer.txt r8_carpeta # (Queden 640 i 640; la carpeta no té x i no s'hi pot entrar)
+cd r8_carpeta # (Permission denied)
+</code></pre>
+<figure class="captura"><img src="img/captura-p5-9.png" alt="`umask 027`, `/usr/bin/passwd`, llista SUID i Repte 8."><figcaption><strong>Captura 9.</strong> `umask 027`, `/usr/bin/passwd`, llista SUID i Repte 8.</figcaption></figure>
+<ul>
+<li><strong>Neteja:</strong> <code>umask 002 &amp;&amp; rm -f ~/prova* ~/r8_* &amp;&amp; rm -rf ~/prova*_dir ~/r8_carpeta &amp;&amp; sudo rm -r /srv/pixelforge</code>.</li>
+</ul>
+
+          <p class="tornar-index"><a href="#index-apartats">Tornar a l'índex</a></p>
+        </article>
+
+        <article class="apartat" id="apartat6">
+          <h2>Pràctica 6: Còpies de seguretat i automatització</h2>
+<p><strong>Escenari:</strong> <em>Escape room</em> de 6 sales. Cal anotar les 6 claus per formar la frase secreta.</p>
+<h3>Nivell 0: Preparar l'arxiu</h3>
+<ol>
+<li>Apaga la VM, afegeix a VirtualBox un disc VDI de <strong>1 GB</strong> (<code>disc-copies</code>) i engega.</li>
+<li>Verifica que és <code>/dev/sdc</code> amb <code>lsblk</code> i particiona'l amb <code>sudo fdisk /dev/sdc</code>:
+<ul>
+<li><code>n</code> -&gt; <code>p</code> -&gt; <code>1</code> -&gt; <code>Enter</code> -&gt; <code>+800M</code></li>
+<li><code>n</code> -&gt; <code>p</code> -&gt; <code>2</code> -&gt; <code>Enter</code> -&gt; <code>Enter</code></li>
+<li><code>w</code></li>
+</ul>
+</li>
+<li>Formata i configura muntatge permanent:<pre><code class="language-bash">sudo mkfs.ext4 -L copies /dev/sdc1
+sudo mkfs.ext4 -L caixa /dev/sdc2
+sudo mkdir -p /mnt/copies /mnt/caixa
+sudo blkid /dev/sdc1 # (Copia l'UUID)
+sudo cp /etc/fstab /etc/fstab.copia
+</code></pre>
+Afegeix al final de <code>sudo nano /etc/fstab</code>:<pre><code class="language-text">UUID=&lt;EL_TEU_UUID_DE_SDC1&gt; /mnt/copies ext4 defaults,nofail 0 2
+LABEL=caixa /mnt/caixa ext4 defaults,nofail 0 2
+</code></pre>
+<pre><code class="language-bash">sudo systemctl daemon-reload
+sudo mount -a
+sudo chown $USER: /mnt/copies
+</code></pre>
+</li>
+<li>Crea els scripts a <code>mkdir -p ~/escape &amp;&amp; cd ~/escape</code> (<code>chmod +x crea_sala.sh desastre.sh</code>):
+<ul>
+<li><strong><code>crea_sala.sh</code></strong>:<pre><code class="language-bash">#!/bin/bash
+mkdir -p ~/sala/expedients ~/sala/fotos ~/sala/notes
+for i in 01 02 03 04 05; do
+  echo &quot;Expedient $i de l'arxiu&quot; &gt; ~/sala/expedients/expedient_$i.txt
+done
+echo &quot;Planol de la sala&quot; &gt; ~/sala/fotos/planol.txt
+echo &quot;Llista de tasques&quot; &gt; ~/sala/notes/tasques.txt
+echo &quot;Clau de la sala 1 · $(echo VU5B | base64 -d)&quot; &gt; ~/sala/expedients/clau1.txt
+echo &quot;Clau de la sala 2 · $(echo Q8OSUElB | base64 -d)&quot; &gt; ~/sala/fotos/clau2.txt
+echo &quot;Clau de la sala 4 · $(echo UFJPVkFS | base64 -d)&quot; &gt; ~/sala/notes/clau4.txt
+echo &quot;Clau de la sala 3 · $(echo U0VOU0U= | base64 -d)&quot; | sudo tee /mnt/caixa/clau3.txt &gt; /dev/null
+echo &quot;La sala està a punt. Que comenci el joc!&quot;
+</code></pre>
+</li>
+<li><strong><code>desastre.sh</code></strong>:<pre><code class="language-bash">#!/bin/bash
+case &quot;$1&quot; in
+  1) rm -r ~/sala/expedients ;;
+  2) rm ~/sala/fotos/clau2.txt ;;
+  3) sudo umount /mnt/caixa
+     sudo mkfs.ext4 -F -q -L caixa /dev/sdc2
+     sudo mount /mnt/caixa ;;
+  4) rm ~/sala/notes/clau4.txt ;;
+  *) echo &quot;Feu servir ./desastre.sh amb un número del 1 al 4&quot;; exit 1 ;;
+esac
+echo &quot;DESASTRE $1. Alguna cosa ha desaparegut de la sala...&quot;
+</code></pre>
+</li>
+</ul>
+</li>
+<li>Executa <code>./crea_sala.sh</code> i comprova <code>lsblk -f /dev/sdc</code>.</li>
+</ol>
+<figure class="captura"><img src="img/captura-p6-1.png" alt="`lsblk -f /dev/sdc` i sortida de `./crea_sala.sh`."><figcaption><strong>Captura 1.</strong> `lsblk -f /dev/sdc` i sortida de `./crea_sala.sh`.</figcaption></figure>
+<h3>Sales 1 a 4: Eines de còpia</h3>
+<ul>
+<li><strong>Sala 1 (<code>cp</code>):</strong><pre><code class="language-bash">cp -a ~/sala /mnt/copies/sala_cp
+./desastre.sh 1
+ls ~/sala
+cp -a /mnt/copies/sala_cp/expedients ~/sala/
+cat ~/sala/expedients/clau1.txt
+</code></pre>
+</li>
+</ul>
+<figure class="captura"><img src="img/captura-p6-2.png" alt="`ls ~/sala` sense expedients i la **Clau 1**."><figcaption><strong>Captura 2.</strong> `ls ~/sala` sense expedients i la **Clau 1**.</figcaption></figure>
+<ul>
+<li><strong>Sala 2 (<code>rsync</code>):</strong><pre><code class="language-bash">rsync -av ~/sala/ /mnt/copies/sala_rsync/
+echo &quot;Nova cita&quot; &gt; ~/sala/notes/cita.txt
+rsync -av ~/sala/ /mnt/copies/sala_rsync/
+./desastre.sh 2
+rsync -av --delete --dry-run ~/sala/ /mnt/copies/sala_rsync/
+rsync -av /mnt/copies/sala_rsync/fotos/clau2.txt ~/sala/fotos/
+cat ~/sala/fotos/clau2.txt
+rm ~/sala/notes/cita.txt
+rsync -av --delete --backup --backup-dir=/mnt/copies/esborrats ~/sala/ /mnt/copies/sala_rsync/
+ls -R /mnt/copies/esborrats
+</code></pre>
+</li>
+</ul>
+<figure class="captura"><img src="img/captura-p6-3.png" alt="`--dry-run` amb `deleting fotos/clau2.txt`, la **Clau 2** i `/mnt/copies/esborrats`."><figcaption><strong>Captura 3.</strong> `--dry-run` amb `deleting fotos/clau2.txt`, la **Clau 2** i `/mnt/copies/esborrats`.</figcaption></figure>
+<ul>
+<li><strong>Sala 3 (<code>dd</code>):</strong><pre><code class="language-bash">sudo umount /mnt/caixa
+sudo dd if=/dev/sdc2 of=/mnt/copies/caixa.img bs=1M status=progress
+sudo sha256sum /dev/sdc2 /mnt/copies/caixa.img
+sudo mount /mnt/caixa
+./desastre.sh 3
+ls /mnt/caixa
+sudo umount /mnt/caixa
+sudo dd if=/mnt/copies/caixa.img of=/dev/sdc2 bs=1M status=progress
+sudo mount /mnt/caixa
+cat /mnt/caixa/clau3.txt
+</code></pre>
+</li>
+</ul>
+<figure class="captura"><img src="img/captura-p6-4.png" alt="Els dos hashes iguals, `ls /mnt/caixa` buit (`lost+found`) i la **Clau 3**."><figcaption><strong>Captura 4.</strong> Els dos hashes iguals, `ls /mnt/caixa` buit (`lost+found`) i la **Clau 3**.</figcaption></figure>
+<ul>
+<li><strong>Sala 4 (<code>Déjà Dup</code>):</strong><pre><code class="language-bash">sudo apt install -y deja-dup
+mkdir -p /mnt/copies/dejadup
+</code></pre>
+Obre l'app <em>Còpies de seguretat</em>, configura carpeta a copiar = <code>~/sala</code>, destí = <code>/mnt/copies/dejadup</code> i fes la primera còpia. Crea <code>echo &quot;Fitxer segona còpia&quot; &gt; ~/sala/notes/segona.txt</code> i fes la segona còpia. Executa <code>./desastre.sh 4</code>, restaura <code>notes/clau4.txt</code> des de l'app i executa <code>cat ~/sala/notes/clau4.txt</code>.</li>
+</ul>
+<figure class="captura"><img src="img/captura-p6-5.png" alt="Finestra de Déjà Dup i terminal amb la **Clau 4**."><figcaption><strong>Captura 5.</strong> Finestra de Déjà Dup i terminal amb la **Clau 4**.</figcaption></figure>
+<h3>Sales 5 i 6: Automatització (<code>cron</code> i <code>anacron</code>)</h3>
+<ul>
+<li><strong>Sala 5 (<code>cron</code>):</strong>
+Crea <code>~/escape/copia_nit.sh</code> (<code>chmod +x</code>):<pre><code class="language-bash">#!/bin/bash
+/usr/bin/rsync -a --delete --backup --backup-dir=/mnt/copies/esborrats ~/sala/ /mnt/copies/sala_rsync/
+echo &quot;$(date '+%F %T') còpia feta&quot; &gt;&gt; ~/copies.log
+if [ ! -t 1 ]; then
+  echo &quot;Clau de la sala 5 · $(echo Tk8= | base64 -d)&quot; &gt;&gt; ~/copies.log
+fi
+</code></pre>
+Obre <code>crontab -e</code>, afegeix <code>* * * * * /home/&lt;EL_TEU_USUARI&gt;/escape/copia_nit.sh</code>, espera 2 minuts, mira <code>cat ~/copies.log</code> i després edita <code>crontab -e</code> canviant <code>* * * * *</code> per <code>0 2 * * *</code>.</li>
+</ul>
+<figure class="captura"><img src="img/captura-p6-6.png" alt="`cat ~/copies.log` amb la **Clau 5** i `crontab -l` final."><figcaption><strong>Captura 6.</strong> `cat ~/copies.log` amb la **Clau 5** i `crontab -l` final.</figcaption></figure>
+<ul>
+<li><strong>Sala 6 (<code>anacron</code>):</strong><pre><code class="language-bash">sudo apt install -y anacron
+</code></pre>
+Crea <code>sudo nano /etc/cron.daily/informe-sala</code> (<code>sudo chmod +x /etc/cron.daily/informe-sala</code>):<pre><code class="language-bash">#!/bin/bash
+LOG=/var/log/informe-sala.log
+{
+  echo &quot;===== $(date) =====&quot;
+  uptime -p
+  df -h /mnt/copies
+  echo &quot;Clau de la sala 6 · $(echo U0VSVkVJWA== | base64 -d)&quot;
+} &gt;&gt; &quot;$LOG&quot;
+</code></pre>
+Edita <code>sudo nano /etc/anacrontab</code> i canvia el retard de <code>cron.daily</code> de <code>5</code> a <code>1</code> (<code>1 1 cron.daily run-parts --report /etc/cron.daily</code>). Executa:<pre><code class="language-bash">sudo rm -f /var/spool/anacron/cron.daily
+sudo reboot
+</code></pre>
+En reiniciar, espera 2 minuts i executa:<pre><code class="language-bash">cat /var/log/informe-sala.log
+sudo cat /var/spool/anacron/cron.daily
+echo &quot;&lt;ESCRIU_AQUÍ_LES_6_CLAUS_JUNTES&gt;&quot;
+</code></pre>
+</li>
+</ul>
+<figure class="captura"><img src="img/captura-p6-7.png" alt="Informe amb la **Clau 6**, data a `/var/spool/anacron/cron.daily` i la frase secreta amb `echo`."><figcaption><strong>Captura 7.</strong> Informe amb la **Clau 6**, data a `/var/spool/anacron/cron.daily` i la frase secreta amb `echo`.</figcaption></figure>
+
           <p class="tornar-index"><a href="#index-apartats">Tornar a l'índex</a></p>
         </article>
       </section>
