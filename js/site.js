@@ -84,7 +84,7 @@
   });
 
   // 3. Botó de copiar als blocs <pre>
-  document.querySelectorAll('pre').forEach((pre) => {
+  document.querySelectorAll('pre:not(.ascii-waterfall)').forEach((pre) => {
     if (pre.parentElement && pre.parentElement.classList.contains('code-wrap')) return;
     const wrap = document.createElement('div');
     wrap.className = 'code-wrap';
@@ -276,4 +276,56 @@
     updateClock();
     setInterval(updateClock, 1000);
   }
+  // 7. Terminal simulada neofetch + waterfall ASCII art
+  document.querySelectorAll('[data-neofetch]').forEach((box) => {
+    const cmdEl = box.querySelector('[data-neofetch-cmd]');
+    const artEl = box.querySelector('.ascii-waterfall');
+    if (!cmdEl || !artEl) return;
+
+    const cmdText = cmdEl.getAttribute('data-neofetch-cmd') || 'neofetch';
+    const rawLines = artEl.textContent.replace(/^\n|\n$/g, '').split('\n');
+    artEl.textContent = '';
+
+    const lineEls = rawLines.map((line) => {
+      const span = document.createElement('span');
+      span.className = 'ascii-line';
+      span.textContent = line;
+      artEl.appendChild(span);
+      return span;
+    });
+
+    const cursor = document.createElement('span');
+    cursor.className = 'cursor-tw';
+    cursor.setAttribute('aria-hidden', 'true');
+
+    if (reducedMotion) {
+      cmdEl.textContent = cmdText;
+      cmdEl.appendChild(cursor);
+      lineEls.forEach((el) => el.classList.add('visible'));
+      return;
+    }
+
+    cmdEl.textContent = '';
+    const textNode = document.createTextNode('');
+    cmdEl.appendChild(textNode);
+    cmdEl.appendChild(cursor);
+
+    let charIdx = 0;
+    const typeNext = () => {
+      if (charIdx < cmdText.length) {
+        textNode.nodeValue += cmdText[charIdx++];
+        setTimeout(typeNext, 75);
+      } else {
+        let lineIdx = 0;
+        const dropNext = () => {
+          if (lineIdx < lineEls.length) {
+            lineEls[lineIdx++].classList.add('visible');
+            setTimeout(dropNext, 26);
+          }
+        };
+        setTimeout(dropNext, 160);
+      }
+    };
+    setTimeout(typeNext, 260);
+  });
 })();
